@@ -1,0 +1,12 @@
+# deploy.sh and the unit files are read by Linux. A CRLF shebang gives
+# "bad interpreter: /usr/bin/env bash^M", so pin these to LF regardless of the
+# platform they are edited on.
+*.sh            text eol=lf
+*.service       text eol=lf
+*.timer         text eol=lf
+
+*.html          text eol=lf
+*.svg           text eol=lf
+*.md            text eol=lf
+
+*.png           binary

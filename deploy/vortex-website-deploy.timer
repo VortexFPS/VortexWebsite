@@ -1,0 +1,16 @@
+[Unit]
+Description=Check GitHub for a new vortexfps.org build
+Documentation=https://github.com/VortexFPS/VortexWebsite
+
+[Timer]
+# A fetch that finds nothing new is one HTTPS request against a public repo, so
+# a one-minute floor costs about 1,400 requests a day and no disk writes. That
+# buys "live within a minute of pushing" without an internet-reachable webhook
+# endpoint on the host that runs the game servers.
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
