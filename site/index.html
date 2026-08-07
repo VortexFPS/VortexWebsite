@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vortex Arena is a fast arena shooter forked from Xonotic and rewritten from Darkplaces/QuakeC to Godot and C#. Alpha builds for Windows, Linux and macOS are on GitHub.">
 <meta name="theme-color" content="#0B0E13">
+<!-- The page is already dark by design. Dark Reader re-tints it and flattens the
+     emblem's gradient and sheen, so tell it to leave this page alone. -->
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://vortexfps.org/">
 <meta property="og:title" content="Vortex Arena">
@@ -40,10 +44,19 @@
   @media (prefers-reduced-motion:no-preference){
     .mark .blades{transform-origin:256px 256px;animation:vx-spin 1.4s ease both}
   }
-  @keyframes vx-spin{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+  /* Counter-clockwise, which is what VortexBranding's anim spec asks for:
+     animate.js maps direction 'ccw' to a negative sweep, 0 -> -360. Going
+     360 -> 0 here is the same sweep, and ends at rest in the mark's own
+     orientation. 256,256 is the design centre (the gradient's centre and the
+     hub of the 5-fold symmetry), not the bounding-box centre, which for an
+     odd-fold mark sits lower. */
+  @keyframes vx-spin{from{transform:rotate(360deg)}to{transform:rotate(0)}}
   .wordmark{width:min(21rem,88%);height:auto;margin:0 auto;display:block}
   h1{margin:0}
-  .tag{margin:.9rem 0 2.1rem;color:var(--ion-cyan);font-size:.72rem;letter-spacing:.32em;
+  /* These two override the `margin:0 auto` they would otherwise inherit from p,
+     so they need their own auto side-margins or they sit 56px left of everything
+     else while their text still looks centred. */
+  .tag{margin:.9rem auto 2.1rem;color:var(--ion-cyan);font-size:.72rem;letter-spacing:.32em;
        text-transform:uppercase}
   .tag b{color:var(--frost);font-weight:600}
 
@@ -64,20 +77,24 @@
   .btn-ghost:hover,.btn-ghost:focus-visible{transform:translateY(-1px);
        border-color:#3A4557;box-shadow:0 6px 22px rgba(0,0,0,.4)}
   .btn:focus-visible{outline:2px solid var(--ion-cyan);outline-offset:3px}
-  .cta-note{color:var(--dim);font-size:.8rem;margin:0}
+  .cta-note{color:var(--dim);font-size:.8rem;margin:0 auto}
 
   /* --- repo list ---------------------------------------------------------- */
-  .repos{margin-top:2.8rem;border-top:1px solid var(--graphite);padding-top:1.5rem;text-align:left}
+  /* Same 33rem measure as the paragraphs above, so the block lines up with the
+     prose instead of running 112px wider than it. */
+  .repos{max-width:33rem;margin:2.8rem auto 0;border-top:1px solid var(--graphite);
+     padding-top:1.5rem;text-align:left}
   h2{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--steel);
      margin:0 0 .9rem;font-weight:600;text-align:center}
-  .repos ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
-  .repos a{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;
-     padding:.6rem .8rem;border-radius:7px;border:1px solid transparent;color:var(--steel);
-     font-size:.88rem;transition:background .12s ease,border-color .12s ease}
+  .repos ul{list-style:none;padding:0;margin:0;display:grid;gap:.3rem}
+  .repos a{display:block;text-decoration:none;padding:.6rem .8rem;border-radius:7px;
+     border:1px solid transparent;transition:background .12s ease,border-color .12s ease}
   .repos a:hover,.repos a:focus-visible{background:var(--carbon);border-color:var(--graphite);outline:none}
   .repos a:focus-visible{outline:2px solid var(--ion-cyan);outline-offset:1px}
-  .repos .name{color:var(--frost);font-weight:600;flex:none;
+  .repos .name{display:block;color:var(--frost);font-weight:600;
      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+  .repos .desc{display:block;color:var(--steel);font-size:.84rem;line-height:1.5;
+     margin-top:.12rem}
 
   footer{margin-top:2.6rem;font-size:.8rem;color:var(--dim)}
   footer a{color:var(--steel);text-decoration:none;border-bottom:1px solid var(--graphite)}
@@ -160,10 +177,10 @@
   <div class="repos">
     <h2>Repositories</h2>
     <ul>
-      <li><a href="https://github.com/VortexFPS/VortexArena" rel="noopener"><span class="name">VortexArena</span> the game, and its release builds</a></li>
-      <li><a href="https://github.com/VortexFPS/VortexLauncher" rel="noopener"><span class="name">VortexLauncher</span> downloads, verifies, installs and launches the game</a></li>
-      <li><a href="https://github.com/VortexFPS/VortexMaps" rel="noopener"><span class="name">VortexMaps</span> map sources and the map build pipeline</a></li>
-      <li><a href="https://github.com/VortexFPS/VortexData" rel="noopener"><span class="name">VortexData</span> textures, models, sounds and other art</a></li>
+      <li><a href="https://github.com/VortexFPS/VortexArena" rel="noopener"><span class="name">VortexArena</span><span class="desc">the game, and its release builds</span></a></li>
+      <li><a href="https://github.com/VortexFPS/VortexLauncher" rel="noopener"><span class="name">VortexLauncher</span><span class="desc">downloads, verifies, installs and launches the game</span></a></li>
+      <li><a href="https://github.com/VortexFPS/VortexMaps" rel="noopener"><span class="name">VortexMaps</span><span class="desc">map sources and the map build pipeline</span></a></li>
+      <li><a href="https://github.com/VortexFPS/VortexData" rel="noopener"><span class="name">VortexData</span><span class="desc">textures, models, sounds and other art</span></a></li>
     </ul>
   </div>
 
