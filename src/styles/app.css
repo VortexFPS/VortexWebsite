@@ -1,0 +1,115 @@
+/* Scan only src/ for class names. Unscoped, Tailwind can read a previous
+   build's output, so the client and server builds generate different CSS and
+   the SSR HTML links a stylesheet hash the client never emitted. */
+@import "tailwindcss" source("../");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* shadcn components style their dark state with `dark:`. The site is dark only,
+   so <html> always carries the `dark` class (see routes/__root.tsx). */
+@custom-variant dark (&:is(.dark *));
+
+/* Palette comes from VortexBranding. These are the brand's own names, usable as
+   utilities: bg-deep-space, text-steel, border-graphite, and so on. `static`
+   emits every variable even when no utility uses it, because the shadcn tokens
+   below reference them with var(). */
+@theme static {
+  --color-vortex-blue: #1d9bf1;
+  --color-blue-deep: #1875af;
+  --color-ion-cyan: #22d3ee;
+  --color-deep-space: #0b0e13;
+  --color-carbon: #14171c;
+  --color-graphite: #232a36;
+  --color-steel: #8e9aa6;
+  --color-frost: #f2f5f7;
+  --color-dim: #5c6672;
+
+  --font-sans:
+    ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* The brand's anim spec for the emblem: one-shot quick spin, CCW, one turn,
+     1.4s, ease. animate.js in VortexBranding maps direction 'ccw' to a negative
+     sweep, 0 -> -360. Going 360 -> 0 here is the same sweep, and ends at rest in
+     the mark's own orientation. */
+  --animate-vx-spin: vx-spin 1.4s ease both;
+  @keyframes vx-spin {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0);
+    }
+  }
+}
+
+/* shadcn's semantic tokens, pointed at the brand palette. */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-deep-space);
+  --foreground: var(--color-frost);
+  --card: var(--color-carbon);
+  --card-foreground: var(--color-frost);
+  --popover: var(--color-carbon);
+  --popover-foreground: var(--color-frost);
+  --primary: var(--color-vortex-blue);
+  --primary-foreground: #04121b;
+  --secondary: var(--color-carbon);
+  --secondary-foreground: var(--color-frost);
+  --muted: var(--color-graphite);
+  --muted-foreground: var(--color-steel);
+  --accent: var(--color-graphite);
+  --accent-foreground: var(--color-frost);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--color-graphite);
+  --input: var(--color-graphite);
+  --ring: var(--color-ion-cyan);
+  --radius: 0.5625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image: radial-gradient(
+      ellipse at 50% 26%,
+      #1c2634 0%,
+      #0a0d12 68%
+    );
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
