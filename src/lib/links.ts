@@ -36,5 +36,5 @@ export const NAV = [
   { label: "Game Source", href: ARENA_SOURCE },
   { label: "Launcher Source", href: `${GITHUB}/VortexLauncher` },
   { label: "Github Discussions", href: `${ARENA_SOURCE}/discussions` },
-  { label: "DiscordIssues running", href: DISCORD },
+  { label: "Discord", href: DISCORD },
 ] as const;
