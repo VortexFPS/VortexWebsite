@@ -1,0 +1,30 @@
+[Unit]
+Description=Pull preview.vortexfps.org from GitHub
+Documentation=https://github.com/VortexFPS/VortexWebsite
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=vortexweb
+Group=vortexweb
+Environment=REPO=/srv/www/vortexfps-preview-repo
+Environment=BRANCH=preview
+ExecStart=/usr/local/bin/vortex-website-deploy
+
+# The unit only ever reads a public git repo and writes one directory, so it is
+# given nothing else. Caddy serves the tree; this never needs to touch Caddy.
+ProtectSystem=strict
+ReadWritePaths=/srv/www/vortexfps-preview-repo
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=

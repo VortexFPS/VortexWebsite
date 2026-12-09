@@ -42,6 +42,15 @@ There is no webhook and no inbound port for deploys, which is deliberate: that h
 runs game servers on its own public IP, and a pull loop adds no internet-reachable surface
 and stores no credentials.
 
+### Preview deployment
+
+A push to `preview` is live on **<https://preview.vortexfps.org>** within about a minute.
+It uses the same pull script (/usr/local/bin/vortex-website-deploy) with REPO=/srv/www/vortexfps-preview-repo
+and BRANCH=preview, driven by [deploy/vortex-website-preview-deploy.service](deploy/vortex-website-preview-deploy.service)
+and [deploy/vortex-website-preview-deploy.timer](deploy/vortex-website-preview-deploy.timer).
+Caddy serves preview.vortexfps.org with X-Robots-Tag: noindex, nofollow and a disallow-all
+/robots.txt override so site/robots.txt stays clean for production.
+
 ### Installing it
 
 ```bash
