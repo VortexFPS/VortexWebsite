@@ -10,17 +10,24 @@
 // around with the blades. 256,256 is the design centre (the gradient's centre
 // and the hub of the 5-fold symmetry), not the bounding-box centre, which for an
 // odd-fold mark sits lower.
-export function Emblem() {
+import { useId } from "react";
+import { cn } from "@/lib/utils";
+
+// The gradient and filter ids are per instance: the emblem appears more than
+// once on a page, and duplicate ids are invalid (a hidden first copy can blank
+// out every later one's fill).
+export function Emblem({ className }: { className?: string }) {
+  const id = useId();
   return (
     <svg
-      className="mx-auto mb-[0.9rem] block size-[132px]"
+      className={cn("block size-[132px]", className)}
       viewBox="0 0 512 512"
       role="img"
       aria-label="Vortex Arena emblem"
     >
       <defs>
         <radialGradient
-          id="vx-rg"
+          id={`${id}vx-rg`}
           gradientUnits="userSpaceOnUse"
           cx="256"
           cy="256"
@@ -29,7 +36,7 @@ export function Emblem() {
           <stop offset="0.39" stopColor="#1d9bf1" />
           <stop offset="1" stopColor="#1875af" />
         </radialGradient>
-        <filter id="vx-fx" x="-60%" y="-60%" width="220%" height="220%">
+        <filter id={`${id}vx-fx`} x="-60%" y="-60%" width="220%" height="220%">
           <feDropShadow
             in="SourceGraphic"
             dx="0"
@@ -37,11 +44,11 @@ export function Emblem() {
             stdDeviation="18"
             floodColor="#000000"
             floodOpacity="0.28"
-            result="vx-s1"
+            result={`${id}vx-s1`}
           />
         </filter>
         <linearGradient
-          id="vx-sh"
+          id={`${id}vx-sh`}
           gradientUnits="userSpaceOnUse"
           x1="264.72"
           y1="6.15"
@@ -53,47 +60,47 @@ export function Emblem() {
         </linearGradient>
       </defs>
       <g transform="translate(256 256) scale(1) translate(-256 -256) translate(0.71 -18.12)">
-        <g filter="url(#vx-fx)">
+        <g filter={`url(#${id}vx-fx)`}>
           <g className="origin-[256px_256px] motion-safe:animate-vx-spin">
             <path
               d="M375.46 263.14A227.35 227.35 0 0 1 258.59 507.99Q258.59 507.99 258.59 507.99A252 252 0 0 1 249.11 507.91Q249.11 507.91 249.11 507.91L162.65 453.38Q146.87 443.43 165.45 441.85A250.49 250.49 0 0 0 375.46 263.14Q375.46 263.14 375.46 263.14Z"
-              fill="url(#vx-rg)"
+              fill={`url(#${id}vx-rg)`}
             />
             <path
               d="M286.12 371.82A227.35 227.35 0 0 1 17.15 336.33Q17.15 336.33 17.15 336.33A252 252 0 0 1 14.29 327.29Q14.29 327.29 14.29 327.29L39.44 228.21Q44.02 210.13 51.27 227.31A250.49 250.49 0 0 0 286.12 371.82Q286.12 371.82 286.12 371.82Z"
-              fill="url(#vx-rg)"
+              fill={`url(#${id}vx-rg)`}
             />
             <path
               d="M155.16 320.43A227.35 227.35 0 0 1 105.79 53.66Q105.79 53.66 105.79 53.66A252 252 0 0 1 113.51 48.15Q113.51 48.15 113.51 48.15L215.51 41.45Q234.12 40.23 220.02 52.42A250.49 250.49 0 0 0 155.16 320.43Q155.16 320.43 155.16 320.43Z"
-              fill="url(#vx-rg)"
+              fill={`url(#${id}vx-rg)`}
             />
             <path
               d="M163.56 180.01A227.35 227.35 0 0 1 402.02 50.62Q402.02 50.62 402.02 50.61A252 252 0 0 1 409.64 56.26Q409.64 56.26 409.64 56.26L447.54 151.19Q454.45 168.51 438.49 158.87A250.49 250.49 0 0 0 163.56 180.01Q163.56 180.01 163.56 180.01Z"
-              fill="url(#vx-rg)"
+              fill={`url(#${id}vx-rg)`}
             />
             <path
               d="M299.71 144.6A227.35 227.35 0 0 1 496.45 331.4Q496.45 331.4 496.45 331.4A252 252 0 0 1 493.45 340.4Q493.45 340.4 493.45 340.4L414.87 405.78Q400.53 417.7 404.77 399.55A250.49 250.49 0 0 0 299.71 144.6Q299.71 144.6 299.71 144.6Z"
-              fill="url(#vx-rg)"
+              fill={`url(#${id}vx-rg)`}
             />
             <path
               d="M375.46 263.14A227.35 227.35 0 0 1 258.59 507.99Q258.59 507.99 258.59 507.99A252 252 0 0 1 249.11 507.91Q249.11 507.91 249.11 507.91L162.65 453.38Q146.87 443.43 165.45 441.85A250.49 250.49 0 0 0 375.46 263.14Q375.46 263.14 375.46 263.14Z"
-              fill="url(#vx-sh)"
+              fill={`url(#${id}vx-sh)`}
             />
             <path
               d="M286.12 371.82A227.35 227.35 0 0 1 17.15 336.33Q17.15 336.33 17.15 336.33A252 252 0 0 1 14.29 327.29Q14.29 327.29 14.29 327.29L39.44 228.21Q44.02 210.13 51.27 227.31A250.49 250.49 0 0 0 286.12 371.82Q286.12 371.82 286.12 371.82Z"
-              fill="url(#vx-sh)"
+              fill={`url(#${id}vx-sh)`}
             />
             <path
               d="M155.16 320.43A227.35 227.35 0 0 1 105.79 53.66Q105.79 53.66 105.79 53.66A252 252 0 0 1 113.51 48.15Q113.51 48.15 113.51 48.15L215.51 41.45Q234.12 40.23 220.02 52.42A250.49 250.49 0 0 0 155.16 320.43Q155.16 320.43 155.16 320.43Z"
-              fill="url(#vx-sh)"
+              fill={`url(#${id}vx-sh)`}
             />
             <path
               d="M163.56 180.01A227.35 227.35 0 0 1 402.02 50.62Q402.02 50.62 402.02 50.61A252 252 0 0 1 409.64 56.26Q409.64 56.26 409.64 56.26L447.54 151.19Q454.45 168.51 438.49 158.87A250.49 250.49 0 0 0 163.56 180.01Q163.56 180.01 163.56 180.01Z"
-              fill="url(#vx-sh)"
+              fill={`url(#${id}vx-sh)`}
             />
             <path
               d="M299.71 144.6A227.35 227.35 0 0 1 496.45 331.4Q496.45 331.4 496.45 331.4A252 252 0 0 1 493.45 340.4Q493.45 340.4 493.45 340.4L414.87 405.78Q400.53 417.7 404.77 399.55A250.49 250.49 0 0 0 299.71 144.6Q299.71 144.6 299.71 144.6Z"
-              fill="url(#vx-sh)"
+              fill={`url(#${id}vx-sh)`}
             />
           </g>
         </g>

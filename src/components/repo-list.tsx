@@ -1,48 +1,84 @@
+import { ArrowUpRight } from "lucide-react";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { GITHUB } from "@/lib/links";
+
 const repos = [
   {
     name: "VortexArena",
-    desc: "The game itself, and every alpha build so far.",
+    desc: "Core game client & alpha builds",
+    tag: "C# / Godot",
   },
   {
     name: "VortexLauncher",
-    desc: "Installs the game, checks it downloaded intact, and keeps it current.",
+    desc: "Integrity verification & auto-updates",
+    tag: "Installer",
   },
-  {
-    name: "VortexMaps",
-    desc: "Map sources, and the pipeline that compiles them.",
-  },
-  {
-    name: "VortexData",
-    desc: "Every texture, model and sound the game loads.",
-  },
+  { name: "VortexMaps", desc: "Map sources & build pipeline", tag: "Levels" },
+  { name: "VortexData", desc: "Raw models, textures & audio", tag: "Assets" },
 ] as const;
 
+// The header's "Source" link lands here.
 export function RepoList() {
   return (
-    // Same 33rem measure as the paragraphs above, so the block lines up with
-    // the prose instead of running wider than it.
-    <div className="mx-auto mt-[2.8rem] max-w-[33rem] border-t border-graphite pt-6">
-      <h2 className="mb-[0.9rem] text-center text-[0.7rem] font-semibold tracking-[0.26em] text-steel uppercase">
-        Repositories
-      </h2>
-      <ul className="grid gap-[0.3rem]">
-        {repos.map((repo) => (
-          <li key={repo.name}>
-            <a
-              href={`https://github.com/VortexFPS/${repo.name}`}
-              rel="noopener"
-              className="block rounded-[7px] border border-transparent px-[0.8rem] py-[0.6rem] transition-[background-color,border-color] duration-120 ease-[ease] hover:border-graphite hover:bg-carbon focus-visible:border-graphite focus-visible:bg-carbon focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ion-cyan"
-            >
-              <span className="block font-mono text-[0.86rem] font-semibold text-frost">
+    <section
+      id="source"
+      aria-labelledby="source-title"
+      // <main> is block flow, so justify-self does nothing here and a fixed
+      // w-360 forced a 1440px-wide section on phones. Fill, cap, centre.
+      className="mx-auto w-full max-w-360 px-4 py-12 md:px-12"
+    >
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+        <h2
+          id="source-title"
+          className="font-display text-cta-lg font-extrabold uppercase"
+        >
+          <span aria-hidden="true" className="text-muted-foreground">
+            //{" "}
+          </span>
+          Open source repositories
+        </h2>
+        <a
+          href={GITHUB}
+          rel="noopener noreferrer"
+          target="_blank"
+          className="flex items-center gap-1 font-display text-cta font-extrabold uppercase transition-colors duration-80 ease-linear hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          Explore all on GitHub
+          <ArrowUpRight aria-hidden="true" className="size-5" />
+        </a>
+      </div>
+
+      <Table variant="ruled">
+        <TableBody>
+          {repos.map((repo) => (
+            // `relative` + the link's after:inset-0 make the whole row
+            // clickable while the link stays the one focusable target.
+            <TableRow key={repo.name} className="relative *:border-l">
+              <TableCell className="px-3 py-3 font-medium wrap-anywhere whitespace-normal sm:px-4">
                 {repo.name}
-              </span>
-              <span className="mt-[0.12rem] block text-[0.84rem] leading-[1.5] text-steel">
+              </TableCell>
+              <TableCell className="hidden px-4 py-3 whitespace-normal text-muted-foreground sm:table-cell">
                 {repo.desc}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+              </TableCell>
+              <TableCell className="hidden w-48 px-4 py-3 uppercase lg:table-cell">
+                {repo.tag}
+              </TableCell>
+              <TableCell className="w-px px-3 py-3 text-right sm:w-28 sm:px-4">
+                <a
+                  href={`${GITHUB}/${repo.name}`}
+                  rel="noopener noreferrer"
+                  target="blank"
+                  aria-label={`${repo.name} source on GitHub`}
+                  className="inline-flex items-center gap-1.5 text-primary uppercase after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  Src
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </section>
   );
 }

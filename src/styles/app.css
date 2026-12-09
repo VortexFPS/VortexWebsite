@@ -5,28 +5,62 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Self-hosted, so visitors make no request to Google Fonts. Only the weights the
+   page uses: Barlow Condensed is display-only at 800. */
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
 /* shadcn components style their dark state with `dark:`. The site is dark only,
    so <html> always carries the `dark` class (see routes/__root.tsx). */
 @custom-variant dark (&:is(.dark *));
 
-/* Palette comes from VortexBranding. These are the brand's own names, usable as
-   utilities: bg-deep-space, text-steel, border-graphite, and so on. `static`
-   emits every variable even when no utility uses it, because the shadcn tokens
-   below reference them with var(). */
-@theme static {
-  --color-vortex-blue: #1d9bf1;
-  --color-blue-deep: #1875af;
-  --color-ion-cyan: #22d3ee;
-  --color-deep-space: #0b0e13;
-  --color-carbon: #14171c;
-  --color-graphite: #232a36;
-  --color-steel: #8e9aa6;
-  --color-frost: #f2f5f7;
-  --color-dim: #5c6672;
+/* "Acid Monolith" palette and type scale. Usable as utilities: bg-abyssal-black,
+   text-acid-lime, border-line-subtle, text-display, text-label, and so on.
+   `static` emits every variable even when no utility uses it, because the
+   shadcn tokens below reference them with var().
 
-  --font-sans:
-    ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+   The custom text-* sizes are also registered with cn in lib/utils.ts. Add any
+   new one there too, or cn mistakes it for a colour and drops the real one. */
+@theme static {
+  --color-abyssal-black: #050505;
+  --color-raw-bone: #edebe4;
+  --color-bone-muted: #a6a5a0;
+  --color-acid-lime: #d7ff00;
+  --color-line: #363532;
+  --color-line-subtle: #21211f;
+
+  --font-sans: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  /* Fluid below lg, where the headline has the full width. From lg it shares
+     the row with the right column; see the h1 in routes/index.tsx. */
+  --text-display: clamp(2.5rem, 12vw, 7.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.045em;
+  /* Section headings ("Classic arena movement…") and tile titles. */
+  --text-headline: clamp(2.5rem, 4.4vw, 4rem);
+  --text-headline--line-height: 0.9;
+  --text-headline--letter-spacing: -0.02em;
+  --text-title: clamp(1.75rem, 2.6vw, 2.5rem);
+  --text-title--line-height: 0.92;
+  --text-title--letter-spacing: -0.01em;
+  --text-cta-lg: 22px;
+  --text-cta-lg--line-height: 1;
+  --text-cta-lg--letter-spacing: 0.02em;
+  --text-cta: 18px;
+  --text-cta--line-height: 1;
+  --text-cta--letter-spacing: 0.02em;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.55;
+  --text-label: 12px;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.1em;
+  --text-telemetry: 11px;
+  --text-telemetry--line-height: 1.3;
+  --text-telemetry--letter-spacing: 0.08em;
 
   /* The brand's anim spec for the emblem: one-shot quick spin, CCW, one turn,
      1.4s, ease. animate.js in VortexBranding maps direction 'ccw' to a negative
@@ -43,9 +77,9 @@
   }
 }
 
-/* shadcn's semantic tokens, pointed at the brand palette. */
+/* shadcn's semantic tokens, pointed at the palette. */
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -74,25 +108,26 @@
 }
 
 :root {
-  --background: var(--color-deep-space);
-  --foreground: var(--color-frost);
-  --card: var(--color-carbon);
-  --card-foreground: var(--color-frost);
-  --popover: var(--color-carbon);
-  --popover-foreground: var(--color-frost);
-  --primary: var(--color-vortex-blue);
-  --primary-foreground: #04121b;
-  --secondary: var(--color-carbon);
-  --secondary-foreground: var(--color-frost);
-  --muted: var(--color-graphite);
-  --muted-foreground: var(--color-steel);
-  --accent: var(--color-graphite);
-  --accent-foreground: var(--color-frost);
+  --background: var(--color-abyssal-black);
+  --foreground: var(--color-raw-bone);
+  --card: var(--color-abyssal-black);
+  --card-foreground: var(--color-raw-bone);
+  --popover: var(--color-abyssal-black);
+  --popover-foreground: var(--color-raw-bone);
+  --primary: var(--color-acid-lime);
+  --primary-foreground: var(--color-abyssal-black);
+  --secondary: var(--color-raw-bone);
+  --secondary-foreground: var(--color-abyssal-black);
+  --muted: var(--color-line-subtle);
+  --muted-foreground: var(--color-bone-muted);
+  --accent: var(--color-line-subtle);
+  --accent-foreground: var(--color-raw-bone);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: var(--color-graphite);
-  --input: var(--color-graphite);
-  --ring: var(--color-ion-cyan);
-  --radius: 0.5625rem;
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-acid-lime);
+  /* Square everything: shadcn's rounded-* all derive from this. */
+  --radius: 0px;
 }
 
 @layer base {
@@ -103,13 +138,6 @@
     color-scheme: dark;
   }
   body {
-    @apply min-h-screen bg-background font-sans text-foreground antialiased;
-    background-image: radial-gradient(
-      ellipse at 50% 26%,
-      #1c2634 0%,
-      #0a0d12 68%
-    );
-    font-size: 16px;
-    line-height: 1.65;
+    @apply min-h-screen bg-background font-sans text-body-lg text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
   }
 }

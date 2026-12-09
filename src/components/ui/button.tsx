@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -17,13 +17,16 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        // The site's two call-to-action styles. Both lift 1px on hover/focus and
-        // keep it while pressed, and use the brand's cyan focus outline instead
-        // of the default ring.
-        brand:
-          "border-[rgba(125,211,252,0.55)] bg-[linear-gradient(180deg,#4fb6f7,var(--color-vortex-blue))] bg-clip-border text-[#04121b] hover:-translate-y-px hover:shadow-[0_6px_22px_rgba(29,155,241,0.34)] focus-visible:-translate-y-px focus-visible:border-[rgba(125,211,252,0.55)] focus-visible:shadow-[0_6px_22px_rgba(29,155,241,0.34)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-ion-cyan active:not-aria-[haspopup]:-translate-y-px",
-        "brand-ghost":
-          "border-graphite bg-carbon text-frost hover:-translate-y-px hover:border-[#3a4557] hover:shadow-[0_6px_22px_rgba(0,0,0,0.4)] focus-visible:-translate-y-px focus-visible:border-[#3a4557] focus-visible:shadow-[0_6px_22px_rgba(0,0,0,0.4)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-ion-cyan active:not-aria-[haspopup]:-translate-y-px",
+        // The Acid Monolith calls to action. Square, flat, no lift: hover is an
+        // instant 80ms colour swap. Focus is a solid acid outline offset off the
+        // button (an unoffset acid outline would vanish into the acid fill)
+        // instead of the default translucent ring.
+        acid: "bg-primary text-primary-foreground transition-colors duration-80 ease-linear hover:bg-secondary hover:text-secondary-foreground focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary",
+        // Solid bone, the white counterpart of `acid`; inverts to an outline
+        // on hover, the way `bone` fills in.
+        "bone-solid":
+          "border-foreground bg-foreground text-background transition-colors duration-80 ease-linear hover:bg-background hover:text-foreground focus-visible:border-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary",
+        bone: "border-foreground bg-background text-foreground transition-colors duration-80 ease-linear hover:bg-foreground hover:text-background focus-visible:border-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary",
       },
       size: {
         default:
@@ -37,7 +40,15 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
-        cta: "h-auto gap-[0.55rem] rounded-[9px] px-[1.4rem] py-[0.78rem] text-[0.94rem] font-semibold transition-[translate,box-shadow,border-color] duration-120 ease-[ease] [&_svg:not([class*='size-'])]:size-[1.15em]",
+        // Condensed display type for the Acid Monolith buttons. `cta` is the
+        // header's compact one, `xl` the hero's; below sm, xl drops to cta's
+        // type and padding so "Download VortexLauncher" fits a 320px screen.
+        cta: "h-auto gap-2 px-6 py-4 font-display text-cta font-extrabold uppercase active:not-aria-[haspopup]:translate-y-0",
+        // The big call-to-action cards: icon, title and a line of small print,
+        // stacked and centred. The small print opts back into body type with
+        // its own classes.
+        tile: "h-auto min-h-52 flex-col gap-3 px-8 py-10 text-center font-display text-title font-extrabold whitespace-normal uppercase active:not-aria-[haspopup]:translate-y-0 [&_svg:not([class*='size-'])]:size-10",
+        xl: "h-auto gap-3 px-5 py-4 font-display text-cta font-extrabold uppercase sm:gap-4 sm:px-8 sm:text-cta-lg active:not-aria-[haspopup]:translate-y-0 [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {
