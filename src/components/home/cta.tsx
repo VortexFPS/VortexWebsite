@@ -8,7 +8,7 @@ import { Slashes } from "./decor";
 const smallPrint =
   "font-sans text-body-lg font-medium tracking-normal normal-case";
 const section =
-  "border-t border-border px-4 py-16 md:px-12 max-w-360 justify-self-center";
+  "mx-auto max-w-360 border-t border-border px-4 py-16 md:px-12";
 const grid = "grid items-center gap-8 lg:grid-cols-12 lg:gap-6";
 const headline = "font-display text-headline font-extrabold uppercase";
 
