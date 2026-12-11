@@ -7,6 +7,7 @@ import {
   cachedOnServer,
   isGitHubUrl,
 } from "./github";
+import { GITHUB } from "./links";
 import { PLATFORMS, type Platform } from "./platform";
 
 export type LauncherFile = {
@@ -50,14 +51,26 @@ const RELEASE_URL =
   "https://api.github.com/repos/VortexFPS/VortexLauncher/releases/latest";
 const REPO_PATH = "/VortexFPS/VortexLauncher/releases/";
 
-// The release also carries game archives (vortex-*), the Velopack .nupkg,
-// RELEASES and *.json update feeds. Only these are what a new player wants.
-// Windows gets the installer; macOS builds are Apple Silicon only.
-const ASSET: Record<Platform, RegExp> = {
-  windows: /^VortexLauncher-win-Setup\.exe$/,
-  linux: /^VortexLauncher-[\w.-]+-linux-x64\.tar\.gz$/,
-  macos: /^VortexLauncher-[\w.-]+-osx-arm64\.tar\.gz$/,
+// The release also carries the vortex CLI, portable zips, Velopack .nupkgs and
+// update feeds. These three are what a new player wants: Velopack's installer
+// on Windows, the self-updating AppImage on Linux, and on macOS the .pkg, which
+// installs into Applications (so the app is never translocated). macOS builds
+// are Apple Silicon only. vpk names them without a version, and release.yml
+// must not rename them, so the same names work on every release.
+export const LAUNCHER_ASSET: Record<Platform, string> = {
+  windows: "VortexLauncher-win-Setup.exe",
+  linux: "VortexLauncher.AppImage",
+  macos: "VortexLauncher-osx-Setup.pkg",
 };
+
+/**
+ * The newest release's file for `platform`, without asking the API: GitHub
+ * redirects /releases/latest/download/<name> to the asset of the newest full
+ * release. Used when the API call has failed.
+ */
+export function latestDownloadUrl(platform: Platform) {
+  return `${GITHUB}/VortexLauncher/releases/latest/download/${LAUNCHER_ASSET[platform]}`;
+}
 
 // Held for 10 minutes: ~6 calls an hour, which with latest-build.ts's ~4 stays
 // far under GitHub's unauthenticated 60.
@@ -79,7 +92,7 @@ async function fetchLauncherRelease(): Promise<LauncherRelease | null> {
     const asset = r.assets.find(
       (a) =>
         a.state === "uploaded" &&
-        ASSET[platform].test(a.name) &&
+        a.name === LAUNCHER_ASSET[platform] &&
         isGitHubUrl(a.browser_download_url, `${REPO_PATH}download/`),
     );
     if (!asset) continue;
