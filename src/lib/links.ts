@@ -4,9 +4,9 @@ export const SITE = "https://vortexfps.org";
 // Outbound links used in more than one place on the page.
 export const GITHUB = "https://github.com/VortexFPS";
 export const DISCORD = "https://discord.gg/BVHvsefBqp";
-// Fallback only. The download buttons link straight to the visitor's file from
-// the GitHub API (see launcher-release.ts); this is where they point when that
-// call has failed and there is no cached answer.
+// The launcher's release page: every file, SHA256SUMS and the notes. The
+// download buttons link the files themselves (see launcher-release.ts); this is
+// the "All files" link, and the button for a visitor whose OS we can't serve.
 export const LAUNCHER_DOWNLOAD = `${GITHUB}/VortexLauncher/releases/latest`;
 
 export const ARENA_SOURCE = `${GITHUB}/VortexArena`;

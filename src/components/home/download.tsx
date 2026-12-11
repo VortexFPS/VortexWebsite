@@ -1,17 +1,20 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowDownToLine, ArrowRight, Copy } from "lucide-react";
-import { Fragment } from "react";
+import { type ComponentProps, Fragment } from "react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
+  LAUNCHER_ASSET,
   type LauncherFile,
+  latestDownloadUrl,
   launcherReleaseQuery,
 } from "@/lib/launcher-release";
 import { LAUNCHER_DOWNLOAD, linkProps } from "@/lib/links";
 import { PLATFORMS, type Platform } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 
-const LABEL: Record<Platform, string> = {
+export const LABEL: Record<Platform, string> = {
   windows: "Windows",
   linux: "Linux",
   macos: "macOS",
@@ -24,33 +27,75 @@ const HASH_COMMAND: Record<Platform, string> = {
   macos: "shasum -a 256",
 };
 
-type Offer = { platform: Platform; file: LauncherFile };
+export type Offer = {
+  platform: Platform;
+  url: string;
+  name: string;
+  /** Size and checksum, known only when the GitHub API answered. */
+  file?: LauncherFile;
+};
 
 /**
- * The visitor's own build (`primary`), if this release has one, and the other
- * platforms' builds. No detected platform (a phone, say) means no primary: the
- * button goes to the release page instead. With GitHub unreachable there is no
- * release at all, and every link falls back to /releases/latest.
+ * The visitor's own build (`primary`) and the other platforms' builds.
+ *
+ * The buttons do not depend on the API. When it answered, each link is that
+ * release's own (versioned) asset, so the checksum shown matches the file even
+ * in the minutes after a new release, and a platform the release has no file
+ * for gets no link. When it failed (null), every platform links
+ * /releases/latest/download/<name>, which GitHub resolves itself, without size
+ * or checksum. No detected platform (a phone, say) means no primary: the button
+ * goes to the release page instead.
  */
-function useLauncherDownload(platform: Platform | null) {
+export function useLauncherDownload(platform: Platform | null) {
   // Preloaded by the route loader, so this never suspends on first render.
   const { data: release } = useSuspenseQuery(launcherReleaseQuery);
   const offers: Offer[] = PLATFORMS.flatMap((p) => {
-    const file = release?.files[p];
-    return file ? [{ platform: p, file }] : [];
+    if (!release)
+      return [{ platform: p, url: latestDownloadUrl(p), name: LAUNCHER_ASSET[p] }];
+    const file = release.files[p];
+    return file ? [{ platform: p, url: file.url, name: file.name, file }] : [];
   });
   const primary = offers.find((o) => o.platform === platform);
   return {
-    release,
     primary,
     others: offers.filter((o) => o !== primary),
     pageUrl: release?.pageUrl ?? LAUNCHER_DOWNLOAD,
   };
 }
 
-// The button links straight to the file. No target="_blank": GitHub serves it
-// as an attachment, so the browser downloads it and the page stays put, where a
-// new tab would open blank and close again.
+/**
+ * A link straight to the file that also opens /install/<platform>, the next
+ * steps for that OS.
+ *
+ * No target="_blank": GitHub serves the file as an attachment, so the browser
+ * downloads it and the page stays put, where a new tab would open blank and
+ * close again. The click does not preventDefault: the download is started by
+ * the visitor's own click (no "allow downloads?" prompts), and the router only
+ * swaps the page underneath. Modified and middle clicks are left alone. Without
+ * JavaScript it is a plain download link.
+ */
+export function DownloadLink({
+  offer,
+  ...props
+}: { offer: Offer } & Omit<ComponentProps<"a">, "href">) {
+  const navigate = useNavigate();
+  return (
+    <a
+      href={offer.url}
+      title={fileTitle(offer)}
+      {...props}
+      onClick={(e) => {
+        props.onClick?.(e);
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+          return;
+        void navigate({
+          to: "/install/$platform",
+          params: { platform: offer.platform },
+        });
+      }}
+    />
+  );
+}
 
 /** The header's compact call to action. */
 export function HeaderDownload({ platform }: { platform: Platform | null }) {
@@ -70,13 +115,13 @@ export function HeaderDownload({ platform }: { platform: Platform | null }) {
     );
 
   return (
-    <a href={primary.file.url} title={primary.file.name} className={className}>
+    <DownloadLink offer={primary} className={className}>
       <span className="sm:hidden">Download</span>
       <span className="hidden sm:inline">
         Download for {LABEL[primary.platform]}
       </span>
       <ArrowDownToLine strokeWidth={2.4} />
-    </a>
+    </DownloadLink>
   );
 }
 
@@ -86,20 +131,16 @@ export function HeaderDownload({ platform }: { platform: Platform | null }) {
  * are left to the release page (the build badge already shows a date).
  */
 export function HeroDownload({ platform }: { platform: Platform | null }) {
-  const { release, primary, others, pageUrl } = useLauncherDownload(platform);
+  const { primary, others, pageUrl } = useLauncherDownload(platform);
   const button = cn(buttonVariants({ variant: "acid", size: "xl" }));
 
   return (
     <div className="flex flex-col items-start gap-3 pt-1">
       {primary ? (
-        <a
-          href={primary.file.url}
-          title={fileTitle(primary)}
-          className={button}
-        >
+        <DownloadLink offer={primary} className={button}>
           <ArrowDownToLine strokeWidth={2.4} />
           Download for {LABEL[primary.platform]}
-        </a>
+        </DownloadLink>
       ) : (
         <a href={pageUrl} {...linkProps(pageUrl)} className={button}>
           <ArrowDownToLine strokeWidth={2.4} />
@@ -110,18 +151,14 @@ export function HeroDownload({ platform }: { platform: Platform | null }) {
       <div className="flex flex-col gap-1 text-telemetry font-medium uppercase tabular-nums text-muted-foreground">
         {primary && <FileFacts offer={primary} />}
         <p className="flex flex-wrap items-center gap-x-2">
-          {release ? (
-            others.map((o) => (
-              <Fragment key={o.platform}>
-                <a href={o.file.url} title={fileTitle(o)} className={textLink}>
-                  {LABEL[o.platform]}
-                </a>
-                <span aria-hidden="true">·</span>
-              </Fragment>
-            ))
-          ) : (
-            <span>Windows · Linux · macOS ·</span>
-          )}
+          {others.map((o) => (
+            <Fragment key={o.platform}>
+              <DownloadLink offer={o} className={textLink}>
+                {LABEL[o.platform]}
+              </DownloadLink>
+              <span aria-hidden="true">·</span>
+            </Fragment>
+          ))}
           <a href={pageUrl} {...linkProps(pageUrl)} className={textLink}>
             All files
           </a>
@@ -136,11 +173,13 @@ const textLink =
 
 // macOS builds are arm64 only, and the User-Agent cannot tell an Intel Mac
 // from an Apple Silicon one. The label stays short; the tooltip says so.
-function fileTitle({ platform, file }: Offer) {
-  return platform === "macos" ? `${file.name} (Apple Silicon)` : file.name;
+function fileTitle({ platform, name }: Offer) {
+  return platform === "macos" ? `${name} (Apple Silicon)` : name;
 }
 
-function FileFacts({ offer: { platform, file } }: { offer: Offer }) {
+/** Size and checksum; nothing when the API gave no details for the file. */
+export function FileFacts({ offer: { platform, file } }: { offer: Offer }) {
+  if (!file) return null;
   return (
     <p className="flex flex-wrap items-center gap-x-2">
       <span>{formatSize(file.size)}</span>
