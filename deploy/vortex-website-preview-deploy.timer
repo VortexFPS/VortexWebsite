@@ -1,0 +1,12 @@
+[Unit]
+Description=Check GitHub for a new preview.vortexfps.org build
+Documentation=https://github.com/VortexFPS/VortexWebsite
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
