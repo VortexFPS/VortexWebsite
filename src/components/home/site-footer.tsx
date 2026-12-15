@@ -1,6 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import { HomeLink } from "@/components/brand/home-link";
 import { Separator } from "@/components/ui/separator";
-import { ARENA_LICENCE, NAV } from "@/lib/links";
+import { ARENA_LICENCE, NAV, linkProps } from "@/lib/links";
 import { Fragment } from "react";
 import { Crosshair } from "./decor";
 
@@ -22,23 +23,37 @@ export function SiteFooter() {
           aria-label="Footer"
           className="flex flex-wrap items-center justify-center gap-y-2 md:justify-start"
         >
-          {NAV.map((item, i) => (
-            <Fragment key={item.label}>
-              {i > 0 && (
-                <Separator
-                  orientation="vertical"
-                  className="data-vertical:h-4 data-vertical:self-center"
-                />
-              )}
-              <a
-                href={item.href}
-                rel={item.href.startsWith("#") ? undefined : "noopener"}
-                className="px-5 py-1 text-sm transition-colors duration-80 ease-linear md:first:pl-0 hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                {item.label}
-              </a>
-            </Fragment>
-          ))}
+          {NAV.map((item, i) => {
+            const itemClass =
+              "px-5 py-1 text-sm transition-colors duration-80 ease-linear md:first:pl-0 hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary";
+            return (
+              <Fragment key={item.label}>
+                {i > 0 && (
+                  <Separator
+                    orientation="vertical"
+                    className="data-vertical:h-4 data-vertical:self-center"
+                  />
+                )}
+                {"to" in item ? (
+                  <Link
+                    to={item.to}
+                    activeProps={{ className: "text-primary" }}
+                    className={itemClass}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    {...linkProps(item.href)}
+                    className={itemClass}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </Fragment>
+            );
+          })}
         </nav>
 
         <div className="max-w-96 text-xs text-muted-foreground md:border-l md:px-12">

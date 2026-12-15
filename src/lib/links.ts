@@ -31,10 +31,15 @@ export function linkProps(href: string) {
     : ({ target: "_blank", rel: "noopener noreferrer" } as const);
 }
 
+export type NavItem =
+  | { readonly label: string; readonly to: "/downloads" }
+  | { readonly label: string; readonly href: string };
+
 // Header and footer navigation.
-export const NAV = [
+export const NAV: readonly NavItem[] = [
+  { label: "Downloads", to: "/downloads" },
   { label: "Game Source", href: ARENA_SOURCE },
   { label: "Launcher Source", href: `${GITHUB}/VortexLauncher` },
   { label: "Github Discussions", href: `${ARENA_SOURCE}/discussions` },
   { label: "Discord", href: DISCORD },
-] as const;
+];

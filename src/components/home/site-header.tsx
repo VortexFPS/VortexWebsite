@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState } from "react";
 import { HomeLink } from "@/components/brand/home-link";
 import { Separator } from "@/components/ui/separator";
@@ -16,10 +17,11 @@ import { HeaderDownload } from "./download";
  * Starts unpinned, matching the server render, and decides on mount, so a
  * reload or a #source link that lands below the hero pins straight away.
  */
-function usePinnedAfter(stickAfter: string) {
+function usePinnedAfter(stickAfter?: string) {
   const [pinned, setPinned] = useState(false);
 
   useEffect(() => {
+    if (!stickAfter) return;
     const target = document.getElementById(stickAfter);
     if (!target) return;
 
@@ -54,7 +56,7 @@ export function SiteHeader({
   stickAfter,
   platform,
 }: {
-  stickAfter: string;
+  stickAfter?: string;
   /** The visitor's OS, which picks the download button's file. */
   platform: Platform | null;
 }) {
@@ -75,24 +77,38 @@ export function SiteHeader({
             <HomeLink emblemClassName="size-9" />
           </div>
 
-          <nav aria-label="Primary" className="hidden items-center md:flex">
-            {NAV.map((item, i) => (
-              <Fragment key={item.label}>
-                {i > 0 && (
-                  <Separator
-                    orientation="vertical"
-                    className="data-vertical:h-4 data-vertical:self-center"
-                  />
-                )}
-                <a
-                  href={item.href}
-                  {...linkProps(item.href)}
-                  className="px-6 py-1 text-label font-medium tracking-[0.12em] uppercase transition-colors duration-80 ease-linear hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  {item.label}
-                </a>
-              </Fragment>
-            ))}
+          <nav aria-label="Primary" className="hidden items-center lg:flex">
+            {NAV.map((item, i) => {
+              const itemClass =
+                "px-4 xl:px-6 py-1 text-label font-medium tracking-[0.12em] uppercase transition-colors duration-80 ease-linear hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary";
+              return (
+                <Fragment key={item.label}>
+                  {i > 0 && (
+                    <Separator
+                      orientation="vertical"
+                      className="data-vertical:h-4 data-vertical:self-center"
+                    />
+                  )}
+                  {"to" in item ? (
+                    <Link
+                      to={item.to}
+                      activeProps={{ className: "text-primary" }}
+                      className={itemClass}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      {...linkProps(item.href)}
+                      className={itemClass}
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </Fragment>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-4 pl-6 md:gap-6">

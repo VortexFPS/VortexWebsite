@@ -1,26 +1,30 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { ArrowDownToLine } from "lucide-react";
+import {
+  GAME_SIZE,
+  InstallSteps,
+  PLATFORM_DETAIL,
+} from "@/components/downloads/install-steps";
+import { Crosshair } from "@/components/home/decor";
 import {
   DownloadLink,
   FileFacts,
   LABEL,
   useLauncherDownload,
 } from "@/components/home/download";
+import { SiteFooter } from "@/components/home/site-footer";
+import { SiteHeader } from "@/components/home/site-header";
+import { buttonVariants } from "@/components/ui/button";
 import { launcherReleaseQuery } from "@/lib/launcher-release";
 import { DISCORD, SITE, linkProps } from "@/lib/links";
-import { PLATFORMS, type Platform } from "@/lib/platform";
+import { PLATFORMS } from "@/lib/platform";
+import { cn } from "@/lib/utils";
 
 // What to do with the file once it has downloaded. The download buttons open
 // this page as they start the download (see DownloadLink). The page itself
 // never starts one: reloading it, going Back or following a pasted link must
 // not produce a second copy ("VortexLauncher(1).AppImage" would break the
 // Linux steps, which name the file).
-//
-// Deliberately bare for now: content first, styling later.
-
-// The first install's game payload (ADR-0015). Hard-coded: it is the core zip
-// plus content-addressed asset zips that can sit in different releases, not
-// worth an API call to add up.
-const GAME_SIZE = "about 1.5 GB";
 
 export const Route = createFileRoute("/install/$platform")({
   ssr: true,
@@ -44,123 +48,109 @@ export const Route = createFileRoute("/install/$platform")({
   component: InstallPage,
 });
 
+const textLink =
+  "underline underline-offset-4 transition-colors duration-80 ease-linear hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary";
+
 function InstallPage() {
   const { platform } = Route.useLoaderData();
   const { primary, others, pageUrl } = useLauncherDownload(platform);
+  const detail = PLATFORM_DETAIL[platform];
 
   return (
-    <main>
-      <p>
-        Not on {LABEL[platform]}?{" "}
-        {others.map((o, i) => (
-          <span key={o.platform}>
-            {i > 0 && " · "}
-            <DownloadLink offer={o}>{LABEL[o.platform]}</DownloadLink>
-          </span>
-        ))}
-      </p>
+    <>
+      <SiteHeader platform={platform} />
+      <main className="relative mx-auto max-w-360 px-4 py-12 md:px-12 md:py-16">
+        <Crosshair className="absolute top-6 left-6 hidden text-muted-foreground sm:block" />
+        <Crosshair className="absolute top-6 right-6 hidden text-muted-foreground sm:block" />
 
-      <h1>Install Vortex Arena on {LABEL[platform]}</h1>
+        <div className="mx-auto flex max-w-3xl flex-col gap-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4 text-telemetry font-medium text-muted-foreground uppercase">
+            <p>
+              Not on {LABEL[platform]}?{" "}
+              {others.map((o, i) => (
+                <span key={o.platform}>
+                  {i > 0 && " · "}
+                  <DownloadLink offer={o} className={textLink}>
+                    {LABEL[o.platform]}
+                  </DownloadLink>
+                </span>
+              ))}
+            </p>
+            <Link to="/downloads" className={textLink}>
+              All downloads &amp; guide
+            </Link>
+          </div>
 
-      {primary ? (
-        <>
-          <p>
-            Your download has started.{" "}
-            <DownloadLink offer={primary}>Download again</DownloadLink>
-          </p>
-          <FileFacts offer={primary} />
-        </>
-      ) : (
-        // The latest release has no file for this platform.
-        <p>
-          There is no {LABEL[platform]} build in the latest release. See{" "}
-          <a href={pageUrl} {...linkProps(pageUrl)}>
-            all files
-          </a>
-          .
-        </p>
-      )}
+          <header className="flex flex-col gap-4">
+            <p className="text-label font-medium text-primary uppercase">
+              + {detail.format} · {detail.arch}
+            </p>
+            <h1 className="font-display text-headline font-extrabold uppercase">
+              Install Vortex Arena on {LABEL[platform]}
+            </h1>
 
-      <Steps platform={platform} />
+            {primary ? (
+              <div className="flex flex-col gap-3 border border-primary bg-background p-5">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-sm text-foreground">
+                    Your download has started.{" "}
+                    <DownloadLink offer={primary} className={textLink}>
+                      Download again
+                    </DownloadLink>
+                  </p>
+                  <DownloadLink
+                    offer={primary}
+                    className={cn(
+                      buttonVariants({ variant: "acid", size: "cta" }),
+                    )}
+                  >
+                    <ArrowDownToLine strokeWidth={2.4} />
+                    {primary.name}
+                  </DownloadLink>
+                </div>
+                <div className="text-telemetry font-medium text-muted-foreground uppercase tabular-nums">
+                  <FileFacts offer={primary} />
+                </div>
+              </div>
+            ) : (
+              <p className="border border-border p-5 text-sm text-muted-foreground">
+                There is no {LABEL[platform]} build in the latest release. See{" "}
+                <a href={pageUrl} {...linkProps(pageUrl)} className={textLink}>
+                  all files on GitHub
+                </a>
+                .
+              </p>
+            )}
+          </header>
 
-      <p>
-        The first launch downloads the game ({GAME_SIZE}). Play unlocks when
-        it's done; after that, the game and the launcher update themselves.
-      </p>
-      <p>
-        Stuck?{" "}
-        <a href={DISCORD} {...linkProps(DISCORD)}>
-          Ask in Discord
-        </a>
-        .
-      </p>
-    </main>
+          <section
+            aria-label={`${LABEL[platform]} install steps`}
+            className="border border-border bg-background p-6"
+          >
+            <InstallSteps platform={platform} />
+          </section>
+
+          <div className="flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
+            <p>
+              The first launch downloads the game ({GAME_SIZE}). Play unlocks
+              when it&apos;s done; after that, the game and the launcher update
+              themselves.
+            </p>
+            <p>
+              Stuck?{" "}
+              <a href={DISCORD} {...linkProps(DISCORD)} className={textLink}>
+                Ask in Discord
+              </a>{" "}
+              or view{" "}
+              <Link to="/downloads" className={textLink}>
+                all downloads
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
-}
-
-function Steps({ platform }: { platform: Platform }) {
-  switch (platform) {
-    case "windows":
-      return (
-        <ol>
-          <li>
-            If your browser says the file isn't commonly downloaded, keep it
-            (Edge: <b>⋯ → Keep → Show more → Keep anyway</b>).
-          </li>
-          <li>
-            Open <code>VortexLauncher-win-Setup.exe</code>. If{" "}
-            <b>Windows protected your PC</b> appears, choose{" "}
-            <b>More info → Run anyway</b>. The launcher isn't code-signed yet.
-          </li>
-          <li>
-            It installs and opens itself, and is in the Start menu from then
-            on.
-          </li>
-        </ol>
-      );
-    case "linux":
-      return (
-        <ol>
-          <li>
-            Move <code>VortexLauncher.AppImage</code> somewhere it can stay,
-            such as <code>~/Applications</code>. Updates rewrite this file in
-            place, so don't run it from a folder you clean out.
-          </li>
-          <li>
-            Make it executable (browsers drop that): in your file manager,{" "}
-            <b>Properties → Executable as Program</b> (GNOME) or{" "}
-            <b>Is executable</b> (KDE). Or in a terminal:{" "}
-            <code>chmod +x ~/Applications/VortexLauncher.AppImage</code>
-          </li>
-          <li>
-            Double-click it. The first run adds <b>Vortex Arena</b> to your
-            applications menu.
-          </li>
-        </ol>
-      );
-    case "macos":
-      return (
-        <>
-          <ol>
-            <li>
-              Open <code>VortexLauncher-osx-Setup.pkg</code>. macOS says it
-              can't verify it: choose <b>Done</b> (not Move to Trash).
-            </li>
-            <li>
-              Open <b>System Settings → Privacy &amp; Security</b>, scroll to
-              Security, choose <b>Open Anyway</b> next to the installer, and
-              confirm.
-            </li>
-            <li>
-              The installer puts <b>Vortex Arena</b> in Applications and opens
-              it.
-            </li>
-          </ol>
-          <p>
-            Needs a Mac with Apple Silicon (M1 or later). Intel Macs aren't
-            supported yet.
-          </p>
-        </>
-      );
-  }
 }

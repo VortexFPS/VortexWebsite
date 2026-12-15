@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDownToLine, ArrowRight, Copy } from "lucide-react";
 import { type ComponentProps, Fragment } from "react";
 import { toast } from "sonner";
@@ -10,7 +10,7 @@ import {
   latestDownloadUrl,
   launcherReleaseQuery,
 } from "@/lib/launcher-release";
-import { LAUNCHER_DOWNLOAD, linkProps } from "@/lib/links";
+import { LAUNCHER_DOWNLOAD } from "@/lib/links";
 import { PLATFORMS, type Platform } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ export const LABEL: Record<Platform, string> = {
 };
 
 // How to check the SHA-256 with what each OS already has.
-const HASH_COMMAND: Record<Platform, string> = {
+export const HASH_COMMAND: Record<Platform, string> = {
   windows: "Get-FileHash",
   linux: "sha256sum",
   macos: "shasum -a 256",
@@ -59,6 +59,8 @@ export function useLauncherDownload(platform: Platform | null) {
   return {
     primary,
     others: offers.filter((o) => o !== primary),
+    offers,
+    release,
     pageUrl: release?.pageUrl ?? LAUNCHER_DOWNLOAD,
   };
 }
@@ -99,7 +101,7 @@ export function DownloadLink({
 
 /** The header's compact call to action. */
 export function HeaderDownload({ platform }: { platform: Platform | null }) {
-  const { primary, pageUrl } = useLauncherDownload(platform);
+  const { primary } = useLauncherDownload(platform);
   const className = cn(
     buttonVariants({ variant: "acid", size: "cta" }),
     "px-4 sm:px-6",
@@ -107,11 +109,11 @@ export function HeaderDownload({ platform }: { platform: Platform | null }) {
 
   if (!primary)
     return (
-      <a href={pageUrl} {...linkProps(pageUrl)} className={className}>
+      <Link to="/downloads" className={className}>
         <span className="sm:hidden">Launcher</span>
         <span className="hidden sm:inline">Get the launcher</span>
         <ArrowRight strokeWidth={2.4} />
-      </a>
+      </Link>
     );
 
   return (
@@ -131,7 +133,7 @@ export function HeaderDownload({ platform }: { platform: Platform | null }) {
  * are left to the release page (the build badge already shows a date).
  */
 export function HeroDownload({ platform }: { platform: Platform | null }) {
-  const { primary, others, pageUrl } = useLauncherDownload(platform);
+  const { primary, others } = useLauncherDownload(platform);
   const button = cn(buttonVariants({ variant: "acid", size: "xl" }));
 
   return (
@@ -142,10 +144,10 @@ export function HeroDownload({ platform }: { platform: Platform | null }) {
           Download for {LABEL[primary.platform]}
         </DownloadLink>
       ) : (
-        <a href={pageUrl} {...linkProps(pageUrl)} className={button}>
+        <Link to="/downloads" className={button}>
           <ArrowDownToLine strokeWidth={2.4} />
           Download Vortex Launcher
-        </a>
+        </Link>
       )}
 
       <div className="flex flex-col gap-1 text-telemetry font-medium uppercase tabular-nums text-muted-foreground">
@@ -159,9 +161,9 @@ export function HeroDownload({ platform }: { platform: Platform | null }) {
               <span aria-hidden="true">·</span>
             </Fragment>
           ))}
-          <a href={pageUrl} {...linkProps(pageUrl)} className={textLink}>
+          <Link to="/downloads" className={textLink}>
             All files
-          </a>
+          </Link>
         </p>
       </div>
     </div>
@@ -206,7 +208,13 @@ export function FileFacts({ offer: { platform, file } }: { offer: Offer }) {
 
 // How to check it downloaded intact lives in the toast, so it only shows to
 // people who are actually verifying.
-function CopyButton({ value, verify }: { value: string; verify: string }) {
+export function CopyButton({
+  value,
+  verify,
+}: {
+  value: string;
+  verify: string;
+}) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
@@ -233,6 +241,6 @@ function CopyButton({ value, verify }: { value: string; verify: string }) {
 
 // Decimal megabytes, fixed: the server and the browser must print the same
 // string or hydration mismatches, so no locale-dependent formatting.
-function formatSize(bytes: number) {
+export function formatSize(bytes: number) {
   return `${(bytes / 1e6).toFixed(1)} MB`;
 }
