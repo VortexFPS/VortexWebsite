@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import { DISCORD } from "@/lib/links";
 import { Slashes } from "./decor";
 
@@ -22,13 +21,15 @@ const pillars = [
  * is Godot 4's own requirements for an exported Forward+ project (Vulkan /
  * D3D12 / Metal only, no OpenGL fallback), raised for a full FPS with ~1.8 GB
  * of content. Releases ship Windows x86_64, Linux x86_64 and macOS universal
- * only. The launcher keeps each build side by side, hence the extra disk.
+ * only, but the launcher is Apple Silicon only, so macOS starts at 11 (the
+ * first version for M1 Macs). The launcher keeps each build side by side,
+ * hence the extra disk.
  */
 const specs = [
   {
     tier: "Minimum",
     rows: [
-      ["OS", "Win 10 · Linux 2018+ · macOS 10.15"],
+      ["OS", "Win 10 · Linux 2018+ · macOS 11"],
       ["CPU", "x86-64 SSE4.2, 2 cores · Apple M1"],
       ["GPU", "Vulkan 1.0 / D3D12 / Metal · Intel HD 510"],
       ["RAM", "4 GB"],
@@ -78,7 +79,7 @@ export function Intro() {
           </p>
         </div>
 
-        <ol className="flex flex-col border-abyssal-black/25 lg:col-span-4">
+        <ol className="flex flex-col lg:col-span-4">
           {pillars.map((pillar) => (
             <li
               key={pillar.title}
@@ -94,15 +95,12 @@ export function Intro() {
           ))}
         </ol>
 
-        <figure className="self-center border border-line bg-background text-foreground lg:col-span-4">
-          <figcaption className="flex items-center gap-3 border-b border-line px-5 py-4 font-display text-cta-lg font-extrabold uppercase">
+        <figure className="self-center border bg-background text-foreground lg:col-span-4">
+          <figcaption className="flex items-center gap-3 border-b px-5 py-4 font-display text-cta-lg font-extrabold uppercase">
             <span aria-hidden="true" className="text-primary">
               &gt;_
             </span>
-            <Separator
-              orientation="vertical"
-              className="data-vertical:h-5 data-vertical:self-center"
-            />
+            <span aria-hidden="true" className="h-5 w-px bg-border" />
             System requirements (estimated)
           </figcaption>
           <div className="flex flex-col gap-5 px-5 py-5 text-sm">
@@ -134,7 +132,7 @@ export function Intro() {
                   href={DISCORD}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-foreground"
+                  className="underline underline-offset-2 focus-visible:outline-primary-foreground"
                 >
                   Tell us on Discord.
                 </a>

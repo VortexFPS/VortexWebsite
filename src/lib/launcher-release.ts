@@ -15,8 +15,6 @@ export type LauncherFile = {
   url: string;
   /** Bytes. */
   size: number;
-  /** Lowercase hex, or null if GitHub gave no digest for the asset. */
-  sha256: string | null;
 };
 
 export type LauncherRelease = {
@@ -38,8 +36,6 @@ const release = z.object({
       name: z.string(),
       size: z.number(),
       state: z.string(),
-      // Added by GitHub in 2025; older assets may not have it.
-      digest: z.string().nullable().optional(),
       browser_download_url: z.string(),
     }),
   ),
@@ -96,12 +92,10 @@ async function fetchLauncherRelease(): Promise<LauncherRelease | null> {
         isGitHubUrl(a.browser_download_url, `${REPO_PATH}download/`),
     );
     if (!asset) continue;
-    const sha256 = /^sha256:([0-9a-f]{64})$/.exec(asset.digest ?? "")?.[1];
     files[platform] = {
       name: asset.name,
       url: asset.browser_download_url,
       size: asset.size,
-      sha256: sha256 ?? null,
     };
   }
 

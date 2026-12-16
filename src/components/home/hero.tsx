@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { latestBuildQuery } from "@/lib/latest-build";
 import type { Platform } from "@/lib/platform";
 import { cn } from "@/lib/utils";
-import { Crosshair } from "./decor";
+import { Crosshairs } from "./decor";
 import { HeroDownload } from "./download";
 
 export function Hero({ platform }: { platform: Platform | null }) {
@@ -14,7 +14,7 @@ export function Hero({ platform }: { platform: Platform | null }) {
       id="hero"
       aria-labelledby="hero-title"
       // Fills the first screen under the 72px header (h-18).
-      className="relative flex min-h-[calc(100svh-4.5rem)] items-stretch overflow-hidden border-b border-border"
+      className="relative flex min-h-[calc(100svh-4.5rem)] items-stretch overflow-hidden border-b"
     >
       <HeroImage />
       <Crosshairs />
@@ -26,11 +26,9 @@ export function Hero({ platform }: { platform: Platform | null }) {
         <GridBand fade="down" />
         <div className="grid grid-cols-4 items-center gap-6 lg:grid-cols-12">
           <div className="col-span-4 flex flex-col gap-8 lg:col-span-7">
-            <div className="flex items-center gap-4">
-              <p className="text-label font-medium uppercase sm:whitespace-nowrap">
-                + Open-source arena FPS
-              </p>
-            </div>
+            <p className="text-label font-medium uppercase sm:whitespace-nowrap">
+              + Open-source arena FPS
+            </p>
 
             <h1
               id="hero-title"
@@ -51,14 +49,14 @@ export function Hero({ platform }: { platform: Platform | null }) {
             <HeroDownload platform={platform} />
           </div>
 
-          <div className="flex items-end justify-end self-end lg:col-span-5 lg:pt-0 min-w-40">
+          <div className="flex items-end justify-end self-end lg:col-span-5 min-w-40">
             {latestBuild ? (
               <a
                 href={latestBuild.url}
                 rel="noopener noreferrer"
                 target="_blank"
                 title={latestBuild.tag}
-                className={`group ${buildBadge} hover:border-primary focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary`}
+                className={`group ${buildBadge} hover:border-primary focus-visible:border-primary`}
               >
                 <span className="text-primary">
                   Build: alpha {latestBuild.tag}
@@ -139,22 +137,6 @@ function GridBand({ fade }: { fade: keyof typeof bandFade }) {
   );
 }
 
-/** Registration marks in the four corners. */
-function Crosshairs() {
-  const corners = [
-    "top-6 left-6",
-    "top-6 right-6",
-    "bottom-6 left-6",
-    "bottom-6 right-6",
-  ];
-  return corners.map((pos) => (
-    <Crosshair
-      key={pos}
-      className={cn("absolute z-10 hidden text-muted-foreground sm:block", pos)}
-    />
-  ));
-}
-
 /** Ruler ticks down the right edge, longest at the centre (xl and up). */
 function RulerTicks() {
   const ticks = [
@@ -164,7 +146,7 @@ function RulerTicks() {
     "w-2 bg-line",
     "w-1 bg-line-subtle",
     "w-1 bg-line-subtle",
-    "w-3 bg-muted-foreground",
+    "w-3 bg-bone-muted",
     "w-1 bg-line-subtle",
     "w-1 bg-line-subtle",
     "w-2 bg-line",

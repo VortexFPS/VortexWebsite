@@ -10,12 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DownloadStartedRouteImport } from './routes/download-started'
+import { Route as DownloadsRouteImport } from './routes/downloads'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as InstallPlatformRouteImport } from './routes/install.$platform'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadStartedRoute = DownloadStartedRouteImport.update({
+  id: '/download-started',
+  path: '/download-started',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadsRoute = DownloadsRouteImport.update({
+  id: '/downloads',
+  path: '/downloads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -23,40 +34,39 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallPlatformRoute = InstallPlatformRouteImport.update({
-  id: '/install/$platform',
-  path: '/install/$platform',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/download-started': typeof DownloadStartedRoute
+  '/downloads': typeof DownloadsRoute
   '/api/health': typeof ApiHealthRoute
-  '/install/$platform': typeof InstallPlatformRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/download-started': typeof DownloadStartedRoute
+  '/downloads': typeof DownloadsRoute
   '/api/health': typeof ApiHealthRoute
-  '/install/$platform': typeof InstallPlatformRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/download-started': typeof DownloadStartedRoute
+  '/downloads': typeof DownloadsRoute
   '/api/health': typeof ApiHealthRoute
-  '/install/$platform': typeof InstallPlatformRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/health' | '/install/$platform'
+  fullPaths: '/' | '/download-started' | '/downloads' | '/api/health'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/health' | '/install/$platform'
-  id: '__root__' | '/' | '/api/health' | '/install/$platform'
+  to: '/' | '/download-started' | '/downloads' | '/api/health'
+  id: '__root__' | '/' | '/download-started' | '/downloads' | '/api/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DownloadStartedRoute: typeof DownloadStartedRoute
+  DownloadsRoute: typeof DownloadsRoute
   ApiHealthRoute: typeof ApiHealthRoute
-  InstallPlatformRoute: typeof InstallPlatformRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,6 +78,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/download-started': {
+      id: '/download-started'
+      path: '/download-started'
+      fullPath: '/download-started'
+      preLoaderRoute: typeof DownloadStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/downloads': {
+      id: '/downloads'
+      path: '/downloads'
+      fullPath: '/downloads'
+      preLoaderRoute: typeof DownloadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -75,20 +99,14 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/install/$platform': {
-      id: '/install/$platform'
-      path: '/install/$platform'
-      fullPath: '/install/$platform'
-      preLoaderRoute: typeof InstallPlatformRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DownloadStartedRoute: DownloadStartedRoute,
+  DownloadsRoute: DownloadsRoute,
   ApiHealthRoute: ApiHealthRoute,
-  InstallPlatformRoute: InstallPlatformRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

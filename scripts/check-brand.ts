@@ -1,9 +1,9 @@
-// Fails if the inline brand marks have drifted from the generated assets.
+// Fails if the inline brand mark has drifted from the generated asset.
 //
-// The emblem and wordmark are inlined as React components so they can animate
-// and pick up page styles, but their path data must stay identical, in order,
-// to the files the Brand Studio generates (public/assets/*.svg). Those files are
-// the ones copied in from VortexBranding; the components are copies of them.
+// The emblem is inlined as a React component so it can animate and pick up
+// page styles, but its path data must stay identical, in order, to the file the
+// Brand Studio generates (public/assets/vortex-emblem.svg). That file is the one
+// copied in from VortexBranding; the component is a copy of it.
 //
 // Run with `pnpm check:brand`. Node runs this .ts file directly (type stripping).
 import { readFileSync } from "node:fs";
@@ -13,7 +13,6 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 
 const pairs = [
   ["src/components/brand/emblem.tsx", "public/assets/vortex-emblem.svg"],
-  ["src/components/brand/wordmark.tsx", "public/assets/vortex-wordmark.svg"],
 ] as const;
 
 const paths = (file: string) =>

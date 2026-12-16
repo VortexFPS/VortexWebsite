@@ -43,11 +43,11 @@ src/
   router.tsx          router factory; one QueryClient per request, wired for SSR
   start.ts            Start instance (SSR defaults)
   routes/
-    __root.tsx        the <html> shell, site-wide <head>, Toaster
+    __root.tsx        the <html> shell, site-wide <head>
     index.tsx         the landing page
     api/health.ts     health check (server route, no UI)
   components/
-    brand/            the emblem and wordmark, inlined (see below)
+    brand/            the emblem, inlined (see below)
     ui/               shadcn components; edit freely, they are ours
   styles/app.css      Tailwind, the brand palette as theme tokens, shadcn tokens
 public/               served as-is from /: favicon, robots.txt, brand assets, social card
@@ -67,8 +67,8 @@ ships, which is the point: the site cannot drift from the mark on the products.
 
 **Do not hand-edit the SVG paths.** To change a mark, change it in the Brand Studio,
 re-export the spec, regenerate, and copy the result into `public/assets/`. The page
-inlines the marks as React components (`src/components/brand/`) so the emblem can spin;
-copy the new path data into those as well. `pnpm check:brand` compares the two path for
+inlines the emblem as a React component (`src/components/brand/`) so it can spin; copy
+the new path data into it as well. `pnpm check:brand` compares the two path for
 path and fails on any difference, and the Docker build runs it.
 
 The current mark is the 5-blade lune model with a radial `#1d9bf1` → `#1875af` fill, drop

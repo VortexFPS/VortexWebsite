@@ -7,7 +7,6 @@ import {
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/lib/links";
 import appCss from "@/styles/app.css?url";
 // The fonts the first screen paints with (Latin subset only). The browser only
@@ -89,17 +88,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     }),
     // The document shell is always server-rendered, whatever a route's ssr mode.
     shellComponent: RootDocument,
-    component: RootComponent,
+    component: Outlet,
   },
 );
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    // `dark` switches shadcn components to their dark styles; the site has no
-    // light theme.
     // scroll-pt-18: in-page links (#source) land below the pinned 72px header
     // instead of under it.
-    <html lang="en" className="dark scroll-pt-18">
+    <html lang="en" className="scroll-pt-18">
       <head>
         <HeadContent />
       </head>
@@ -108,14 +105,5 @@ function RootDocument({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function RootComponent() {
-  return (
-    <>
-      <Outlet />
-      <Toaster />
-    </>
   );
 }

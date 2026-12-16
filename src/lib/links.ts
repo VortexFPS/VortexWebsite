@@ -31,7 +31,8 @@ export function linkProps(href: string) {
     : ({ target: "_blank", rel: "noopener noreferrer" } as const);
 }
 
-// Header and footer navigation.
+// Header and footer navigation. The footer also leads with a Downloads link;
+// the header has its "Get the launcher" button for that.
 export const NAV = [
   { label: "Game Source", href: ARENA_SOURCE },
   { label: "Launcher Source", href: `${GITHUB}/VortexLauncher` },
