@@ -3,7 +3,6 @@
    the SSR HTML links a stylesheet hash the client never emitted. */
 @import "tailwindcss" source("../");
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Self-hosted, so visitors make no request to Google Fonts. Only the weights the
    page uses: Barlow Condensed is display-only at 800. */
@@ -11,10 +10,6 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
-
-/* shadcn components style their dark state with `dark:`. The site is dark only,
-   so <html> always carries the `dark` class (see routes/__root.tsx). */
-@custom-variant dark (&:is(.dark *));
 
 /* "Acid Monolith" palette and type scale. Usable as utilities: bg-abyssal-black,
    text-acid-lime, border-line-subtle, text-display, text-label, and so on.
@@ -26,6 +21,10 @@
 @theme static {
   --color-abyssal-black: #050505;
   --color-raw-bone: #edebe4;
+  /* Secondary text (muted-foreground). Lighter than bone-muted so paragraphs
+     and small print stay readable on black. */
+  --color-bone-soft: #cfcdc6;
+  /* Decoration only: crosshairs, ruler ticks. Too dim for reading text. */
   --color-bone-muted: #a6a5a0;
   --color-acid-lime: #d7ff00;
   --color-line: #363532;
@@ -79,60 +78,25 @@
 
 /* shadcn's semantic tokens, pointed at the palette. */
 @theme inline {
-  --font-heading: var(--font-display);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  --background: var(--color-abyssal-black);
-  --foreground: var(--color-raw-bone);
-  --card: var(--color-abyssal-black);
-  --card-foreground: var(--color-raw-bone);
-  --popover: var(--color-abyssal-black);
-  --popover-foreground: var(--color-raw-bone);
-  --primary: var(--color-acid-lime);
-  --primary-foreground: var(--color-abyssal-black);
-  --secondary: var(--color-raw-bone);
-  --secondary-foreground: var(--color-abyssal-black);
-  --muted: var(--color-line-subtle);
-  --muted-foreground: var(--color-bone-muted);
-  --accent: var(--color-line-subtle);
-  --accent-foreground: var(--color-raw-bone);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: var(--color-line);
-  --input: var(--color-line);
-  --ring: var(--color-acid-lime);
-  /* Square everything: shadcn's rounded-* all derive from this. */
-  --radius: 0px;
+  --color-background: var(--color-abyssal-black);
+  --color-foreground: var(--color-raw-bone);
+  --color-primary: var(--color-acid-lime);
+  --color-primary-foreground: var(--color-abyssal-black);
+  --color-secondary: var(--color-raw-bone);
+  --color-secondary-foreground: var(--color-abyssal-black);
+  --color-muted: var(--color-line-subtle);
+  --color-muted-foreground: var(--color-bone-soft);
+  --color-border: var(--color-line);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  /* The site's one focus style. Utilities still override it (the buttons add
+     an offset; a link on acid switches to black). */
+  :focus-visible {
+    @apply outline-2 outline-primary;
   }
   html {
     color-scheme: dark;

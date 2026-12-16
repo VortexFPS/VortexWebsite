@@ -1,14 +1,12 @@
 import { DiscordIcon, GitHubIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { ARENA_SOURCE, DISCORD, linkProps } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { Slashes } from "./decor";
 
 const smallPrint =
   "font-sans text-body-lg font-medium tracking-normal normal-case";
-const section =
-  "mx-auto max-w-360 border-t border-border px-4 py-16 md:px-12";
+const section = "mx-auto max-w-360 border-t px-4 py-16 md:px-12";
 const grid = "grid items-center gap-8 lg:grid-cols-12 lg:gap-6";
 const headline = "font-display text-headline font-extrabold uppercase";
 
@@ -17,7 +15,7 @@ export function DiscordBanner() {
     <section aria-labelledby="discord-title" className={section}>
       <div className={grid}>
         <div className="flex flex-col gap-6 lg:col-span-7">
-          <Separator />
+          <hr className="w-full" />
           <h2 id="discord-title" className={headline}>
             Get in our Discord server
           </h2>
@@ -52,7 +50,7 @@ export function SourceBanner() {
     <section aria-labelledby="source-code-title" className={section}>
       <div className={grid}>
         <div className="flex flex-col gap-6 lg:col-span-7 lg:col-start-6 lg:items-end lg:text-right">
-          <Separator />
+          <hr className="w-full" />
           <h2 id="source-code-title" className={cn(headline, "text-primary")}>
             Get the source code
           </h2>

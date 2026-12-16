@@ -1,9 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { HomeLink } from "@/components/brand/home-link";
-import { Separator } from "@/components/ui/separator";
 import { NAV, linkProps } from "@/lib/links";
-import type { Platform } from "@/lib/platform";
-import { cn } from "@/lib/utils";
+import { cn, linkHover } from "@/lib/utils";
 import { HeaderDownload } from "./download";
 
 /**
@@ -16,10 +14,11 @@ import { HeaderDownload } from "./download";
  * Starts unpinned, matching the server render, and decides on mount, so a
  * reload or a #source link that lands below the hero pins straight away.
  */
-function usePinnedAfter(stickAfter: string) {
+function usePinnedAfter(stickAfter?: string) {
   const [pinned, setPinned] = useState(false);
 
   useEffect(() => {
+    if (!stickAfter) return;
     const target = document.getElementById(stickAfter);
     if (!target) return;
 
@@ -50,21 +49,14 @@ function usePinnedAfter(stickAfter: string) {
 // A 72px bar (border included), so the hero below can fill exactly the rest of
 // the first screen. See Hero's min-height. The outer div holds those 72px in
 // the flow while the bar itself is pinned, so nothing below jumps.
-export function SiteHeader({
-  stickAfter,
-  platform,
-}: {
-  stickAfter: string;
-  /** The visitor's OS, which picks the download button's file. */
-  platform: Platform | null;
-}) {
+export function SiteHeader({ stickAfter }: { stickAfter?: string }) {
   const pinned = usePinnedAfter(stickAfter);
 
   return (
     <div className="h-18">
       <header
         className={cn(
-          "z-50 h-18 border-b border-border bg-background",
+          "z-50 h-18 border-b bg-background",
           pinned
             ? "fixed inset-x-0 top-0 animate-in duration-150 ease-[cubic-bezier(0.2,0,0,1)] slide-in-from-top motion-reduce:animate-none"
             : "relative",
@@ -75,19 +67,22 @@ export function SiteHeader({
             <HomeLink emblemClassName="size-9" />
           </div>
 
-          <nav aria-label="Primary" className="hidden items-center md:flex">
+          <nav aria-label="Primary" className="hidden items-center lg:flex">
             {NAV.map((item, i) => (
               <Fragment key={item.label}>
                 {i > 0 && (
-                  <Separator
-                    orientation="vertical"
-                    className="data-vertical:h-4 data-vertical:self-center"
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-px self-center bg-border"
                   />
                 )}
                 <a
                   href={item.href}
                   {...linkProps(item.href)}
-                  className="px-6 py-1 text-label font-medium tracking-[0.12em] uppercase transition-colors duration-80 ease-linear hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                  className={cn(
+                    linkHover,
+                    "px-4 py-1 text-label font-medium tracking-[0.12em] uppercase xl:px-6",
+                  )}
                 >
                   {item.label}
                 </a>
@@ -96,13 +91,13 @@ export function SiteHeader({
           </nav>
 
           <div className="flex items-center gap-4 pl-6 md:gap-6">
-            <Separator
-              orientation="vertical"
-              className="hidden sm:block data-vertical:h-6 data-vertical:self-center"
+            <span
+              aria-hidden="true"
+              className="hidden h-6 w-px self-center bg-border sm:block"
             />
             {/* A link styled as a button, not a Base UI Button: Button forces
               role="button" semantics, and this navigates. */}
-            <HeaderDownload platform={platform} />
+            <HeaderDownload />
           </div>
         </div>
       </header>

@@ -4,7 +4,6 @@ import {
   ARENA_SOURCE,
   DISCORD,
   GITHUB,
-  LAUNCHER_DOWNLOAD,
   SITE,
 } from "@/lib/links";
 
@@ -13,10 +12,17 @@ import {
  * site (WebSite) and the game itself (VideoGame, which inherits the
  * SoftwareApplication fields: OS, category, price, download). The nodes link to
  * each other by @id. Validate changes at https://validator.schema.org.
+ *
+ * `version` is the latest build's tag; it is left out when GitHub could not be
+ * reached, rather than guessed.
  */
 const ORG = `${SITE}/#organization`;
 
-export const homeStructuredData = {
+const images = shots.map(
+  (shot) => `${SITE}/assets/shots/${shot.name}-1920.webp`,
+);
+
+export const homeStructuredData = (version?: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -46,9 +52,11 @@ export const homeStructuredData = {
       gamePlatform: "PC",
       applicationCategory: "GameApplication",
       operatingSystem: "Windows, Linux, macOS",
-      downloadUrl: LAUNCHER_DOWNLOAD,
+      downloadUrl: `${SITE}/downloads`,
+      ...(version && { softwareVersion: version }),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      image: shots.map((shot) => `${SITE}/assets/shots/${shot.name}-1920.webp`),
+      image: images,
+      screenshot: images,
       license: ARENA_LICENCE,
       sameAs: [ARENA_SOURCE],
       isBasedOn: {
@@ -60,4 +68,4 @@ export const homeStructuredData = {
       publisher: { "@id": ORG },
     },
   ],
-};
+});

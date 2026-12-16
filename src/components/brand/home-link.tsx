@@ -18,7 +18,7 @@ export function HomeLink({
       to="/"
       aria-label="Vortex Arena home"
       className={cn(
-        "flex items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+        "flex items-center gap-4 focus-visible:outline-offset-4",
         className,
       )}
     >
