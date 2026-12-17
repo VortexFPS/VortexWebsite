@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roadmap — Vortex Arena</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Release roadmap for Vortex Arena across Alpha, Beta, and 1.0 milestones, synced from the VortexArena repository.">
+<meta name="theme-color" content="#0B0E13">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://vortexfps.org/roadmap/">
+<meta property="og:title" content="Vortex Arena — Roadmap">
+<meta property="og:description" content="Release milestones for Alpha, Beta, and 1.0, synced from the VortexArena repository.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vortexfps.org/roadmap/">
+<meta property="og:image" content="https://vortexfps.org/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Palette and marks follow VortexBranding and site/index.html. */
+  :root {
+    --vortex-blue: #1D9BF1;
+    --ion-cyan: #22D3EE;
+    --deep-space: #0B0E13;
+    --carbon: #14171C;
+    --surface-2: #1A2029;
+    --graphite: #232A36;
+    --graphite-hi: #344052;
+    --steel: #8E9AA6;
+    --frost: #F2F5F7;
+    --dim: #5C6672;
+    --volt-green: #38E08A;
+    --prize-gold: #FFD166;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--deep-space);
+    color: var(--frost);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--deep-space);
+    background-image:
+      radial-gradient(ellipse 85% 340px at 50% -40px, rgba(29, 155, 241, 0.12), transparent 72%),
+      radial-gradient(ellipse at 50% 0%, #16202D 0%, #0B0E13 55%);
+    background-attachment: fixed;
+    color: var(--frost);
+    font: 400 15px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--ion-cyan);
+    outline-offset: 2px;
+  }
+
+  /* --- top bar ------------------------------------------------------------ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 14, 19, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--graphite);
+  }
+
+  .topbar-inner {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0.68rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .brand-emblem {
+    width: 26px;
+    height: 26px;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .brand-link:hover .brand-emblem { transform: rotate(-12deg); }
+
+  .brand-wordmark {
+    height: 20px;
+    width: auto;
+    display: block;
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    text-decoration: none;
+    color: var(--steel);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.34rem 0.65rem;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .topnav a:hover {
+    color: var(--frost);
+    background: var(--carbon);
+    border-color: var(--graphite);
+  }
+
+  .topnav a.active {
+    color: var(--ion-cyan);
+    background: rgba(34, 211, 238, 0.08);
+    border-color: rgba(34, 211, 238, 0.25);
+  }
+
+  /* --- document column ---------------------------------------------------- */
+  .doc {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 2.2rem 1.25rem 4rem;
+  }
+
+  /* --- header ------------------------------------------------------------- */
+  .doc-head {
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--graphite);
+    margin-bottom: 1.4rem;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--frost);
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--graphite);
+    background: var(--carbon);
+    color: var(--steel);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+
+  .sync-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--steel);
+  }
+
+  .sync-pill.live {
+    border-color: rgba(56, 224, 138, 0.35);
+    color: var(--volt-green);
+  }
+
+  .sync-pill.live .sync-dot {
+    background: var(--volt-green);
+    box-shadow: 0 0 8px rgba(56, 224, 138, 0.6);
+  }
+
+  .sync-pill.snapshot {
+    border-color: rgba(255, 209, 102, 0.35);
+    color: var(--prize-gold);
+  }
+
+  .sync-pill.snapshot .sync-dot { background: var(--prize-gold); }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.15rem;
+    font-size: 0.84rem;
+    color: var(--steel);
+  }
+
+  .meta-line a {
+    color: var(--vortex-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .meta-line a:hover {
+    color: var(--ion-cyan);
+    text-decoration: underline;
+  }
+
+  .meta-dim { color: var(--dim); }
+
+  /* --- compact overview strip --------------------------------------------- */
+  .overview {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--carbon);
+    border: 1px solid var(--graphite);
+    border-radius: 9px;
+    overflow: hidden;
+    margin-bottom: 1.35rem;
+  }
+
+  .overview th,
+  .overview td {
+    padding: 0.52rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--graphite);
+    font-size: 0.86rem;
+  }
+
+  .overview tr:last-child td { border-bottom: none; }
+
+  .overview th {
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .overview tbody tr:hover { background: var(--surface-2); }
+
+  .overview-link {
+    color: var(--frost);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .overview-link:hover { color: var(--vortex-blue); }
+
+  .overview td.overview-count {
+    font-family: var(--mono);
+    font-size: 0.79rem;
+    color: var(--steel);
+    text-align: right;
+  }
+
+  .overview th.num-col { text-align: right; }
+
+  /* --- filter bar --------------------------------------------------------- */
+  .filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    appearance: none;
+    background: var(--carbon);
+    border: 1px solid var(--graphite);
+    color: var(--steel);
+    font: 600 0.77rem/1 var(--sans);
+    padding: 0.4rem 0.68rem;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .pill-btn:hover {
+    color: var(--frost);
+    border-color: var(--graphite-hi);
+    background: var(--surface-2);
+  }
+
+  .pill-btn.active {
+    color: #04121B;
+    background: linear-gradient(180deg, #4FB6F7, var(--vortex-blue));
+    border-color: rgba(125, 211, 252, 0.55);
+  }
+
+  /* --- badges ------------------------------------------------------------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid var(--graphite);
+    white-space: nowrap;
+  }
+
+  .badge-in_progress {
+    color: var(--ion-cyan);
+    background: rgba(34, 211, 238, 0.1);
+    border-color: rgba(34, 211, 238, 0.32);
+  }
+
+  .badge-done {
+    color: var(--volt-green);
+    background: rgba(56, 224, 138, 0.1);
+    border-color: rgba(56, 224, 138, 0.32);
+  }
+
+  .badge-planned {
+    color: var(--steel);
+    background: rgba(142, 154, 166, 0.06);
+    border-color: var(--graphite-hi);
+  }
+
+  /* --- compact milestones ------------------------------------------------- */
+  .milestone {
+    margin-bottom: 1.9rem;
+    scroll-margin-top: 4.25rem;
+  }
+
+  .milestone-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .milestone h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    color: var(--frost);
+  }
+
+  /* One clean bordered panel per milestone with compact rows inside */
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--carbon);
+    border: 1px solid var(--graphite);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .feature-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.68rem 0.95rem;
+    border-bottom: 1px solid var(--graphite);
+    border-left: 3px solid transparent;
+  }
+
+  .feature-row:last-child { border-bottom: none; }
+
+  .feature-row.status-in_progress { border-left-color: var(--vortex-blue); }
+  .feature-row.status-done { border-left-color: var(--volt-green); }
+
+  .feature-body { min-width: 0; }
+
+  .feature-title {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 620;
+    color: var(--frost);
+    line-height: 1.35;
+  }
+
+  .feature-summary {
+    margin: 0.16rem 0 0;
+    color: var(--steel);
+    font-size: 0.83rem;
+    line-height: 1.45;
+  }
+
+  .feature-row .badge {
+    margin-top: 2px;
+    flex: none;
+  }
+
+  /* --- states & footer ---------------------------------------------------- */
+  .state-box {
+    background: var(--carbon);
+    border: 1px solid var(--graphite);
+    border-radius: 10px;
+    padding: 1.4rem 1.15rem;
+    text-align: center;
+    color: var(--steel);
+    font-size: 0.9rem;
+  }
+
+  .state-box strong {
+    display: block;
+    color: var(--frost);
+    margin-bottom: 0.25rem;
+  }
+
+  footer {
+    margin-top: 2.25rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--graphite);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.79rem;
+    color: var(--dim);
+  }
+
+  footer a {
+    color: var(--steel);
+    text-decoration: none;
+    border-bottom: 1px solid var(--graphite);
+  }
+
+  footer a:hover {
+    color: var(--frost);
+    border-color: var(--vortex-blue);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="/" aria-label="Vortex Arena home">
+      <img class="brand-emblem" src="/assets/vortex-emblem.svg" alt="" width="26" height="26">
+      <img class="brand-wordmark" src="/assets/vortex-wordmark.svg" alt="Vortex Arena" height="20">
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/roadmap/" class="active" aria-current="page">Roadmap</a>
+      <a href="https://github.com/VortexFPS/VortexArena" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/BVHvsefBqp" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <header class="doc-head">
+    <div class="title-row">
+      <h1>Roadmap</h1>
+      <span id="sync-pill" class="sync-pill" role="status">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="sync-label">Loading...</span>
+      </span>
+    </div>
+    <div class="meta-line">
+      <span id="meta-updated" class="meta-dim"></span>
+      <a href="https://github.com/VortexFPS/VortexArena/blob/main/ROADMAP.md" rel="noopener">Full checklists &amp; details on GitHub &rarr;</a>
+    </div>
+  </header>
+
+  <table class="overview" aria-label="Release milestones">
+    <thead>
+      <tr>
+        <th>Release</th>
+        <th>Status</th>
+        <th class="num-col">Features</th>
+      </tr>
+    </thead>
+    <tbody id="overview-body"></tbody>
+  </table>
+
+  <section class="filters" aria-label="Filter milestones">
+    <div class="filter-group" id="milestone-filters" role="group" aria-label="Milestone"></div>
+    <div class="filter-group" id="status-filters" role="group" aria-label="Status">
+      <button type="button" class="pill-btn active" data-status="all">All</button>
+      <button type="button" class="pill-btn" data-status="in_progress">In Progress</button>
+      <button type="button" class="pill-btn" data-status="planned">Planned</button>
+      <button type="button" class="pill-btn" data-status="done">Complete</button>
+    </div>
+  </section>
+
+  <div id="roadmap-content">
+    <div class="state-box">
+      <strong>Loading roadmap...</strong>
+      Fetching milestones from <code>VortexFPS/VortexArena</code>.
+    </div>
+  </div>
+
+  <footer>
+    <span>Synced automatically from <code>VortexArena</code> <code>main</code>.</span>
+    <span>
+      <a href="/">vortexfps.org</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/VortexFPS" rel="noopener">github.com/VortexFPS</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://discord.gg/BVHvsefBqp" rel="noopener">Discord</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const SOURCES = [
+    {
+      kind: "live",
+      label: "Live from main",
+      url: "https://raw.githubusercontent.com/VortexFPS/VortexArena/main/docs/roadmap.json"
+    },
+    {
+      kind: "live",
+      label: "Live from GitHub Pages",
+      url: "https://vortexfps.github.io/VortexArena/roadmap.json"
+    },
+    {
+      kind: "snapshot",
+      label: "Bundled snapshot",
+      url: "./roadmap.fallback.json"
+    }
+  ];
+
+  const STATUS_TEXT = {
+    done: "Complete",
+    in_progress: "In Progress",
+    planned: "Planned"
+  };
+
+  const state = {
+    data: null,
+    milestone: "all",
+    status: "all"
+  };
+
+  const elSyncPill = document.getElementById("sync-pill");
+  const elSyncLabel = document.getElementById("sync-label");
+  const elUpdated = document.getElementById("meta-updated");
+  const elOverviewBody = document.getElementById("overview-body");
+  const elMsFilters = document.getElementById("milestone-filters");
+  const elStatusFilters = document.getElementById("status-filters");
+  const elContent = document.getElementById("roadmap-content");
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function makeBadge(status) {
+    return el("span", "badge badge-" + status, STATUS_TEXT[status] || status);
+  }
+
+  function setSyncState(kind, text) {
+    elSyncPill.className = "sync-pill " + kind;
+    elSyncLabel.textContent = text;
+  }
+
+  function renderOverview(data) {
+    elOverviewBody.textContent = "";
+    data.milestones.forEach(function (ms) {
+      const tr = el("tr");
+
+      const tdName = el("td");
+      const link = el("a", "overview-link", ms.name);
+      link.href = "#milestone-" + ms.id;
+      link.addEventListener("click", function (ev) {
+        if (state.milestone !== "all" && state.milestone !== ms.id) {
+          ev.preventDefault();
+          state.milestone = ms.id;
+          syncFilterButtons();
+          renderMilestones(state.data);
+          const target = document.getElementById("milestone-" + ms.id);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+      tdName.appendChild(link);
+      tr.appendChild(tdName);
+
+      const tdStatus = el("td");
+      tdStatus.appendChild(makeBadge(ms.status));
+      tr.appendChild(tdStatus);
+
+      const count = (ms.items || []).length;
+      tr.appendChild(el("td", "overview-count", count + " features"));
+
+      elOverviewBody.appendChild(tr);
+    });
+  }
+
+  function buildMilestoneFilters(milestones) {
+    elMsFilters.textContent = "";
+    const allBtn = el("button", "pill-btn" + (state.milestone === "all" ? " active" : ""), "All");
+    allBtn.type = "button";
+    allBtn.dataset.ms = "all";
+    elMsFilters.appendChild(allBtn);
+
+    milestones.forEach(function (ms) {
+      const btn = el("button", "pill-btn" + (state.milestone === ms.id ? " active" : ""), ms.name);
+      btn.type = "button";
+      btn.dataset.ms = ms.id;
+      elMsFilters.appendChild(btn);
+    });
+  }
+
+  function syncFilterButtons() {
+    elMsFilters.querySelectorAll("button[data-ms]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.ms === state.milestone);
+    });
+    elStatusFilters.querySelectorAll("button[data-status]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.status === state.status);
+    });
+  }
+
+  function renderFeatureRow(item) {
+    const li = el("li", "feature-row status-" + item.status);
+    li.id = item.id;
+
+    const body = el("div", "feature-body");
+    body.appendChild(el("h3", "feature-title", item.title));
+    if (item.summary) {
+      body.appendChild(el("p", "feature-summary", item.summary));
+    }
+    li.appendChild(body);
+    li.appendChild(makeBadge(item.status));
+
+    return li;
+  }
+
+  function renderMilestones(data) {
+    elContent.textContent = "";
+    let totalShown = 0;
+
+    data.milestones.forEach(function (ms) {
+      if (state.milestone !== "all" && state.milestone !== ms.id) return;
+
+      const visible = (ms.items || []).filter(function (item) {
+        return state.status === "all" || item.status === state.status;
+      });
+      if (visible.length === 0) return;
+      totalShown += visible.length;
+
+      const section = el("section", "milestone");
+      section.id = "milestone-" + ms.id;
+
+      const head = el("div", "milestone-head");
+      head.appendChild(el("h2", "", ms.name));
+      head.appendChild(makeBadge(ms.status));
+      section.appendChild(head);
+
+      const list = el("ul", "feature-list");
+      visible.forEach(function (item) {
+        list.appendChild(renderFeatureRow(item));
+      });
+      section.appendChild(list);
+      elContent.appendChild(section);
+    });
+
+    if (totalShown === 0) {
+      const empty = el("div", "state-box");
+      empty.appendChild(el("strong", "", "No features match this filter."));
+      empty.appendChild(el("span", "", "Select All to view every milestone."));
+      elContent.appendChild(empty);
+    }
+  }
+
+  elMsFilters.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("button[data-ms]");
+    if (!btn) return;
+    state.milestone = btn.dataset.ms;
+    syncFilterButtons();
+    renderMilestones(state.data);
+  });
+
+  elStatusFilters.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("button[data-status]");
+    if (!btn) return;
+    state.status = btn.dataset.status;
+    syncFilterButtons();
+    renderMilestones(state.data);
+  });
+
+  async function loadRoadmap() {
+    const params = new URLSearchParams(window.location.search);
+    const forceLocal = params.get("source") === "local";
+    const queue = forceLocal
+      ? SOURCES.filter(function (s) { return s.kind === "snapshot"; })
+      : SOURCES;
+
+    for (let i = 0; i < queue.length; i++) {
+      const src = queue[i];
+      try {
+        const res = await fetch(src.url, { cache: "no-cache" });
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (!json || json.schema !== 1 || !Array.isArray(json.milestones)) continue;
+
+        state.data = json;
+        setSyncState(src.kind, src.label);
+        if (json.updated) elUpdated.textContent = "Updated " + json.updated;
+        renderOverview(json);
+        buildMilestoneFilters(json.milestones);
+        syncFilterButtons();
+        renderMilestones(json);
+        return;
+      } catch (_) {
+        // Fall through to next source.
+      }
+    }
+
+    setSyncState("snapshot", "Unavailable");
+    elContent.textContent = "";
+    const box = el("div", "state-box");
+    box.appendChild(el("strong", "", "Could not load roadmap data."));
+    box.appendChild(el("span", "", "View ROADMAP.md directly on GitHub."));
+    elContent.appendChild(box);
+  }
+
+  loadRoadmap();
+})();
+</script>
+</body>
+</html>

@@ -7,8 +7,11 @@ The source of **<https://vortexfps.org>**. Static HTML with no build step: what 
 
 ```
 site/                 the web root — Caddy's `root` points here, nothing above it is served
-  index.html          the whole page, including the inlined emblem and wordmark
+  index.html          the landing page, including the inlined emblem and wordmark
   favicon.svg
+  roadmap/
+    index.html        live release roadmap page (fetches docs/roadmap.json from VortexArena main)
+    roadmap.fallback.json  bundled snapshot fallback when GitHub is unreachable or previewing locally
   assets/             the same marks as standalone files, plus the link-preview card
 deploy/               how the server pulls this repo (see below)
 ```
