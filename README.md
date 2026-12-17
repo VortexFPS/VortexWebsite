@@ -45,6 +45,7 @@ src/
   routes/
     __root.tsx        the <html> shell, site-wide <head>
     index.tsx         the landing page
+    roadmap.tsx       live release roadmap (fetches docs/roadmap.json from VortexArena main)
     api/health.ts     health check (server route, no UI)
   components/
     brand/            the emblem, inlined (see below)
