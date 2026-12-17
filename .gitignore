@@ -1,3 +1,15 @@
-# nothing is built here — the site is served exactly as committed
+# dependencies and build output — the deployable artifact is the Docker image,
+# built from source in CI, never anything committed here
+node_modules/
+.output/
+.nitro/
+.tanstack/
+dist/
+
+# local env; .env.example is the committed template
+.env
+.env.*
+!.env.example
+
 .DS_Store
 Thumbs.db

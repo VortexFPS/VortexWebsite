@@ -1,0 +1,14 @@
+# Build context: only what `pnpm install` and `pnpm build` need.
+.git
+node_modules
+.output
+.nitro
+.tanstack
+dist
+deploy
+*.md
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
