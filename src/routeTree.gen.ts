@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DownloadStartedRouteImport } from './routes/download-started'
 import { Route as DownloadsRouteImport } from './routes/downloads'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const DownloadsRoute = DownloadsRouteImport.update({
   path: '/downloads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/download-started': typeof DownloadStartedRoute
   '/downloads': typeof DownloadsRoute
+  '/roadmap': typeof RoadmapRoute
   '/api/health': typeof ApiHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/download-started': typeof DownloadStartedRoute
   '/downloads': typeof DownloadsRoute
+  '/roadmap': typeof RoadmapRoute
   '/api/health': typeof ApiHealthRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/download-started': typeof DownloadStartedRoute
   '/downloads': typeof DownloadsRoute
+  '/roadmap': typeof RoadmapRoute
   '/api/health': typeof ApiHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/download-started' | '/downloads' | '/api/health'
+  fullPaths:
+    '/' | '/download-started' | '/downloads' | '/roadmap' | '/api/health'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/download-started' | '/downloads' | '/api/health'
-  id: '__root__' | '/' | '/download-started' | '/downloads' | '/api/health'
+  to: '/' | '/download-started' | '/downloads' | '/roadmap' | '/api/health'
+  id:
+    | '__root__'
+    | '/'
+    | '/download-started'
+    | '/downloads'
+    | '/roadmap'
+    | '/api/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DownloadStartedRoute: typeof DownloadStartedRoute
   DownloadsRoute: typeof DownloadsRoute
+  RoadmapRoute: typeof RoadmapRoute
   ApiHealthRoute: typeof ApiHealthRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DownloadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DownloadStartedRoute: DownloadStartedRoute,
   DownloadsRoute: DownloadsRoute,
+  RoadmapRoute: RoadmapRoute,
   ApiHealthRoute: ApiHealthRoute,
 }
 export const routeTree = rootRouteImport

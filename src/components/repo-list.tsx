@@ -6,7 +6,7 @@ import { linkHover } from "@/lib/utils";
 const repos = [
   {
     name: "VortexArena",
-    desc: "Core game client & alpha builds",
+    desc: "Core game client, content & alpha builds",
     tag: "C# / Godot",
   },
   {
@@ -14,8 +14,12 @@ const repos = [
     desc: "Integrity verification & auto-updates",
     tag: "Installer",
   },
+  {
+    name: "Conductor",
+    desc: "Server directory, orchestrator & matchmaking",
+    tag: "Services",
+  },
   { name: "VortexMaps", desc: "Map sources & build pipeline", tag: "Levels" },
-  { name: "VortexData", desc: "Raw models, textures & audio", tag: "Assets" },
 ] as const;
 
 // The header's "Source" link lands here.

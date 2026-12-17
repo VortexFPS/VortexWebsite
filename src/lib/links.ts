@@ -11,6 +11,7 @@ export const LAUNCHER_DOWNLOAD = `${GITHUB}/VortexLauncher/releases/latest`;
 
 export const ARENA_SOURCE = `${GITHUB}/VortexArena`;
 export const ARENA_LICENCE = `${ARENA_SOURCE}/blob/main/COPYING`;
+export const ROADMAP_MD = `${ARENA_SOURCE}/blob/main/ROADMAP.md`;
 
 // This site and its subdomains (preview.vortexfps.org). Links to these stay in
 // the same tab; anything else opens a new one.

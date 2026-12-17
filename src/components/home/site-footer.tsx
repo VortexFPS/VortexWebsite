@@ -32,6 +32,17 @@ export function SiteFooter() {
           >
             Downloads
           </Link>
+          <span
+            aria-hidden="true"
+            className="h-4 w-px self-center bg-border"
+          />
+          <Link
+            to="/roadmap"
+            activeProps={{ className: "text-primary" }}
+            className={itemClass}
+          >
+            Roadmap
+          </Link>
           {NAV.map((item) => (
             <Fragment key={item.label}>
               <span

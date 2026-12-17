@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState } from "react";
 import { HomeLink } from "@/components/brand/home-link";
 import { NAV, linkProps } from "@/lib/links";
@@ -68,14 +69,22 @@ export function SiteHeader({ stickAfter }: { stickAfter?: string }) {
           </div>
 
           <nav aria-label="Primary" className="hidden items-center lg:flex">
-            {NAV.map((item, i) => (
+            <Link
+              to="/roadmap"
+              activeProps={{ className: "text-primary" }}
+              className={cn(
+                linkHover,
+                "px-4 py-1 text-label font-medium tracking-[0.12em] uppercase xl:px-6",
+              )}
+            >
+              Roadmap
+            </Link>
+            {NAV.map((item) => (
               <Fragment key={item.label}>
-                {i > 0 && (
-                  <span
-                    aria-hidden="true"
-                    className="h-4 w-px self-center bg-border"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-px self-center bg-border"
+                />
                 <a
                   href={item.href}
                   {...linkProps(item.href)}
